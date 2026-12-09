@@ -22,7 +22,7 @@ When a document serves both audiences, maintain one copy in the location that ow
 - [`plugins/project-management/`](plugins/project-management/) — Project Management plugin (v0.2.0)
 - [`plugins/documentation/`](plugins/documentation/) — Documentation plugin (v0.2.0)
 
-- [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.4.0) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
+- [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.4.1) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
 
 Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Release status is indicated above. Each plugin has its own changelog.
 
