@@ -2,6 +2,12 @@
 
 Skills-only plugin. Use ChatGPT Chat and Projects for communication, and the standard GitHub connection for durable context. Keep plugin source separate from subject records, which belong in a user-configured private GitHub repository. No custom MCP, external server or autonomous agent is required.
 
+## Getting started
+
+Select the plugin and try **Overview**, **Help**, **Demo**, or **Getting Started** (or equivalent phrases in your language). The [Getting Started & Help guide](skills/ai-collaboration/references/getting-started.md) includes a fictional walkthrough and conversational setup interview. Help and demo do not require GitHub or make any writes.
+
+The initial suggested prompt introduces the plugin; a second suggested prompt resumes work. Installation alone does not guarantee an automatic welcome message.
+
 ## Usage
 
 - Resume the subject: read the current context and latest checkpoint.
