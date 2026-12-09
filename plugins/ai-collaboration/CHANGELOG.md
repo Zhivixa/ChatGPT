@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-09
+
+- Added provider-independent context routing, with GitHub and Google Drive as primary choices.
+- Added conditional Dropbox and OneDrive support and portable manual fallback.
+- Added private-root validation, format mapping and explicit migration safeguards.
+- Google Drive, Dropbox and OneDrive live end-to-end acceptance tests are pending.
+
 ## 0.3.0 — 2026-12-09
 
 - Added Free-first capability-aware setup, connected/read-only/manual modes and a standalone manual guide.
