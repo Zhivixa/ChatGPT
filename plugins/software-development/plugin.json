@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Plugin Contributors"
+  },
+  "description": "extensible skills-only plugin for software development.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": "Help me define a software development workflow.",
+        "developerName": "Plugin Contributors",
+        "displayName": "Software Development",
+        "longDescription": "Apply engineering standards to code review, architecture, database design, testing, performance, configuration, logging, security, and GitHub workflows.",
+        "shortDescription": "Software engineering standards"
+      }
+    }
+  },
+  "name": "software-development",
+  "version": "0.4.0"
+}

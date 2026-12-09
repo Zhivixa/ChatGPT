@@ -1,0 +1,19 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": "Help me define a software development workflow.",
+    "developerName": "Plugin Contributors",
+    "displayName": "Software Development",
+    "longDescription": "Apply engineering standards to code review, architecture, database design, testing, performance, configuration, logging, security, and GitHub workflows.",
+    "shortDescription": "Software engineering standards"
+  },
+  "name": "software-development",
+  "version": "0.4.0",
+  "description": "extensible skills-only plugin for software development.",
+  "author": {
+    "name": "Plugin Contributors"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}
