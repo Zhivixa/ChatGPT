@@ -1,6 +1,6 @@
-# Public Plugin Development Policy
+# Plugin Development and Distribution Policy
 
-These rules apply to all contributors and AI assistants, every plugin, and all files and release assets in this repository. Treat the repository as public-distribution source regardless of its current visibility.
+These rules apply to all contributors and AI assistants, every plugin, and all files and release assets in this repository. This repository is private and is the authoritative development and release-source repository. Treat all plugin packages as public-distribution artifacts regardless of repository visibility. Follow the accepted [Plugin Development, Release and Distribution Strategy](docs/PLUGIN-RELEASE-STRATEGY.md).
 
 ## Generic by design
 
@@ -15,6 +15,12 @@ These rules apply to all contributors and AI assistants, every plugin, and all f
 - Review the entire change, including hidden files, compatibility manifests, examples, tests, images, configuration, and generated assets, for private data and hard-coded dependencies. Keep generic functionality intact.
 - Before public distribution, inspect the packaged files and validate manifests, skill references, configuration setup, and use by an independent user where feasible. Report unverified checks honestly.
 - Check Git history, refs, release assets, and other repository surfaces for previously exposed private data before making a repository public. Removing a file from the current branch is not a historical purge. Do not claim complete removal without verification.
-- Keep public source and private user configuration separate. Do not publish, share, or change visibility of private resources. Public source does not by itself establish availability in an app's plugin directory; follow the applicable distribution and review process.
+- Keep development source and private user configuration separate. Do not publish, share, or change visibility of private resources. Public source does not by itself establish availability in an app's plugin directory; follow the applicable distribution and review process.
 - Any exception requires a policy change approved by the repository owner; do not silently bypass these rules.
 
+## Release and update rules
+
+- Keep this repository private. Publish approved, validated packages through the official OpenAI Marketplace, not from a public GitHub update endpoint. Never require end users to access this repository merely to install or update.
+- Use the same plugin identity for compatible updates. Synchronize manifest versions, changelog, release records and exact source commits; distinguish private test releases from reviewed public releases.
+- Follow the user-approved update model and official ChatGPT controls. Do not implement autonomous updates, an external registration/update service, or promise unsupported install actions. Host-controlled updates remain subject to platform behavior.
+- Verify the actual publication status before reporting a release as publicly available. Preserve existing user configuration and storage, and obtain consent for migrations or new permissions.

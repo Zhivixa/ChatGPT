@@ -1,8 +1,8 @@
 # ChatGPT
 
-A collection of reusable skills and plugins for ChatGPT, designed for public distribution and independent use.
+Private development and release-source repository for reusable ChatGPT skills and plugins. Approved plugin packages are distributed through the official OpenAI Marketplace.
 
-All contributions must follow the [Public Plugin Development Policy](AGENTS.md). Plugins must be generic and configurable; personal and organization-specific data must remain outside this repository.
+All contributions must follow the [Plugin Development and Distribution Policy](AGENTS.md). Plugins must be generic and configurable; personal and organization-specific data must remain outside this repository.
 
 ## Where to keep project work
 
@@ -24,11 +24,13 @@ When a document serves both audiences, maintain one copy in the location that ow
 
 - [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.4.1) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
 
-Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Release status is indicated above. Each plugin has its own changelog.
+Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Versions above describe the source inventory, not verified public publication status. Each plugin has its own changelog.
 
 ## Publishing
 
-Changes to this GitHub repository do not automatically update installed ChatGPT plugins. Publish plugin releases separately. Package each plugin directory with `plugin.json` at the archive root.
+The accepted [Plugin Development, Release and Distribution Strategy](docs/PLUGIN-RELEASE-STRATEGY.md) governs all plugins.
+
+Develop, version, validate and prepare release packages in this private repository. Submit approved packages through the official OpenAI publishing process. Users install and update through the official ChatGPT experience, without needing GitHub for distribution. Changes in GitHub alone do not update installed plugins. Package each plugin directory with `plugin.json` at the archive root; record source commit, release version, channel and verified publication status.
 
 Never commit credentials, API keys, access tokens, or other secrets.
 
