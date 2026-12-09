@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-12-09
+
+- Clarified language precedence, language-neutral launch prompts, and English fallback.
+- Replaced technical onboarding examples with everyday planning and hobbies.
+- Added first-use storage guidance, connection-aware setup, explicit private-root creation and post-creation validation.
+- Live multilingual and Google Drive first-use acceptance tests remain pending.
+
 ## 0.4.0 — 2026-12-09
 
 - Added provider-independent context routing, with GitHub and Google Drive as primary choices.
