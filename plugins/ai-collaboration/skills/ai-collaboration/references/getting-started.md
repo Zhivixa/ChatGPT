@@ -14,7 +14,7 @@ I help you continue long-running work across chats by organizing subjects, prese
 - Resume in another chat without reconstructing the whole conversation.
 - Keep private context separate from public plugin source.
 
-Offer three choices: **Show me a demo**, **Getting started**, or **Quick help**. No GitHub connection is required to read the overview or simulate a demo.
+Offer three choices: **Show me a demo**, **Getting started**, or **Quick help**. No GitHub connection is required to read the overview or simulate a demo. If you cannot connect GitHub, you can still create and copy checkpoints manually.
 
 ## Quick Help / Keywords
 
@@ -54,8 +54,19 @@ Use a brief conversational interview, one necessary question at a time. Reuse kn
 2. Obtain the exact `owner/repository` if not already provided. Explain how to connect the standard GitHub plugin and grant access only to the intended repository. Never ask for tokens or passwords in chat.
 3. Verify identity, private visibility and available permissions using the connected tools when supported. If access is missing, explain the connection or permission needed. Read-only access permits retrieval, not persistence. Stop before any writes if verification fails.
 4. Offer a short Project Instructions or Custom Instructions configuration snippet containing the user's chosen repository (only in private chat/instructions, never public plugin source). Example: "Use AI Collaboration for ongoing subjects. My private context repository is your-org/AI-Context. Save checkpoints only when I authorize them. Use Chat first."
-5. Ask for the first subject if not known. Offer an explicitly authorized first checkpoint and read-back test, or resume an existing subject. Report real results and failures separately.
+5. If connection or write access is unavailable, offer manual or read-only mode using [access modes](access-modes.md); do not block onboarding or insist on upgrading.
+6. Ask for the first subject if not known. Offer an explicitly authorized first checkpoint and read-back test, or resume an existing subject. Report real results and failures separately.
 
 ## Limitations and privacy
 
-A plugin skill is an instructional workflow, not a separate storage service. Durable persistence requires a connected GitHub account and a verified private repository. No automatic post-install message, background saving, full chat export, guaranteed context-limit detection, or guaranteed activation on every turn/device. No custom MCP or developer-owned private repository is required. Never promise to access information or perform actions unsupported by the active tools.
+A plugin skill is an instructional workflow, not a separate storage service. Automatic GitHub persistence requires an eligible connection with write access and a verified private repository. Manual persistence is available when the user saves the generated Markdown themselves. Plugin installation and connector capabilities depend on actual account and device availability. No automatic post-install message, background saving, full chat export, guaranteed context-limit detection, or guaranteed activation on every turn/device. No custom MCP or developer-owned private repository is required. Never promise to access information or perform actions unsupported by the active tools.
+
+## More short examples
+
+Offer at most two examples initially; expand only on request. Use fictional examples and translate prompts and explanations to the user's language, keeping file names unchanged.
+
+- Research: "Start a topic about home gardening." Save the findings, unresolved questions and next research step; resume it in another chat.
+- Personal planning: "Help me plan a weekend trip." Keep only useful non-sensitive decisions and next steps; do not store personal details by default.
+- No connector: "Prepare a checkpoint I can save myself." Return two labeled Markdown blocks for the current context and dated session, clearly marked unsaved. In the next chat, paste the saved context and ask to resume.
+
+For a first-use interview, ask one question at a time: what the user wants to organize, then whether they prefer connected or manual storage. Do not require technical vocabulary or configuration before showing a demo. Allow skipping setup and returning to help at any time.
