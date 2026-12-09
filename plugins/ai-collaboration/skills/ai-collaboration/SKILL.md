@@ -1,11 +1,17 @@
 ---
 name: ai-collaboration
-description: Use for ongoing personal or professional collaboration, starting or resuming a subject, recovering previous decisions, saving a session checkpoint, or continuing work in a new chat. Skip external retrieval for unrelated one-off questions.
+description: Use for AI Collaboration help, overview, welcome, getting started, setup, demo, onboarding, ongoing collaboration, starting or resuming a subject, recovering decisions, and session checkpoints. Skip external retrieval for unrelated one-off questions.
 ---
 
 # AI Collaboration
 
 Use ordinary Chat first; use Work only when requested or agreed. Group related chats in ChatGPT Projects when supported; do not claim to create, move or inspect chats unless a tool actually supports it. Use the user's language and preserve approved decisions. Read [context format](references/context-format.md) for subject and checkpoint layouts.
+
+## Welcome, help and guided demo
+
+- For plugin-scoped Help, Overview, Demo, Getting Started, Setup, Tutorial, Welcome, or natural-language equivalents in any language, read [getting started and help](references/getting-started.md). Bare keywords apply only when the plugin is selected or the conversation clearly concerns AI Collaboration; do not intercept unrelated help.
+- On a first explicit introduction or launch with no concrete task, give the brief Welcome overview and offer Demo, Setup or Quick Help. If a concrete task is requested, do it directly; never block work with onboarding. Do not claim that installation itself triggers an automatic message or that first-use state persists across chats.
+- Help and simulated demos are read-only and work without GitHub. Guided setup is conversational, asks only for missing details and verifies permissions when available. No live writes without authorization and a verified private destination.
 
 ## Resolve the context
 
