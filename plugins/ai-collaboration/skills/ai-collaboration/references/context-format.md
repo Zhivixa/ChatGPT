@@ -1,6 +1,6 @@
 # AI-Context layout
 
-Use the following lightweight layout in the verified private context repository. Create directories only when needed; Git does not track empty directories. A subject has exactly one canonical path; cross-link rather than duplicate.
+Use the following lightweight layout in the verified private context root. Create directories only when needed; Git does not track empty directories. These are logical paths; see [storage providers](storage-providers.md) for cloud document title and ID mapping. A subject has exactly one canonical path; cross-link rather than duplicate.
 
 - `README.md`: navigation and links to active subjects.
 - `organizations/<organization>/README.md`: organization-wide context and links.
@@ -51,4 +51,4 @@ Optional root `AGENTS.md` may point readers to the collaboration rules; no indep
 ## References and evidence
 ```
 
-Use relative links inside AI-Context and canonical links for external repositories, documents and commits. Do not include chat links unless actually available. A correction is a new checkpoint or an explicit correction linked to the earlier one; update current context without erasing history.
+Use relative links inside AI-Context when supported, otherwise verified document IDs/links, and canonical links for external repositories, documents and commits. Do not include chat links unless actually available. A correction is a new checkpoint or an explicit correction linked to the earlier one; update current context without erasing history.
