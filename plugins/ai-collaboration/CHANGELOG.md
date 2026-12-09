@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09
+
+- Added Free-first capability-aware setup, connected/read-only/manual modes and a standalone manual guide.
+- Expanded localized onboarding examples and fallback guidance without requiring a connector.
+- Clarified actual chat grouping versus GitHub subject summaries and account-dependent installation.
+- Independent Free-account and mobile acceptance tests remain pending.
+
 ## 0.2.0 — 2026-12-09
 
 - Added Welcome/Overview, Quick Help, read-only simulated Demo and guided Setup Interview.
