@@ -4,9 +4,9 @@ Source commit `8833cd1841c1ff932173e594a32bb7a257f55f3b`. Candidate ZIP SHA-256 
 
 The candidate improves first-use guidance, language selection, private storage setup and simulated demos. ZIP integrity passed. Both manifests identify ai-collaboration v0.4.1. The packaged skill, four references, README and changelog match their source blobs. The distribution copy adds publisher metadata and a custom 512 × 512 icon.
 
-The authenticated Zhivixa Plugins dashboard displayed its onboarding and upload controls with no listed plugin. No ZIP uploaded or review requested in this attempt. Public availability is unverified.
+The authenticated Zhivixa dashboard saved v0.4.1 as Draft. Developer, package name, category and all four listing URLs were verified. Review status: Needs attention. Publication: Not published. Blocking metadata finding: “We are not accepting more skills-only submissions at this time.” No submission for human review.
 
-The initial candidate lacked four listing URLs; the updated package below includes all four. The publisher has requested all countries and regions available in the Marketplace, with no additional geographic exclusions. This selection still needs to be applied and verified in the submission portal. The publisher confirmed that the plugin and support are free, with no separate purchases or subscriptions. The declaration still needs to be entered in the portal. Verified publisher identity remains unconfirmed. No Marketplace scan or cross-device, Free-plan or private runtime acceptance test was performed in this attempt.
+The initial candidate lacked four listing URLs; the updated package below includes all four. The publisher has requested all countries and regions available in the Marketplace, with no additional geographic exclusions. This selection still needs to be applied and verified in the submission portal. The publisher confirmed that the plugin and support are free, with no separate purchases or subscriptions. The declaration still needs to be entered in the portal. Verified publisher identity remains unconfirmed. Marketplace checks started on upload. Cross-device, Free-plan and private runtime acceptance tests were not performed in this attempt.
 
 ## Approved public pages
 
