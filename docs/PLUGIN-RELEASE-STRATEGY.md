@@ -22,3 +22,7 @@ AI Collaboration 0.6.0 is the approved GitHub source release and first Hybrid im
 ## Downloadable packages
 
 Prefer the [package index](../packages/index.json) and [download directory](../packages/README.md). Validate the ZIP, including original assets and hidden manifests. If direct retrieval is unsupported, download and attach the ZIP manually. Packaging does not change runtime features or establish installation status.
+
+## Mandatory release consistency gate
+
+Before updating main, validate the complete immutable versioned archive, numeric stable SemVer, both manifests, running-version reference, changelog, exact pinned source, sidecar and package index. Publish the source and catalog/package changes as one guarded fast-forward so no incomplete catalog becomes visible. Retain older packages. Workers Builds rechecks the package index, digest, archive bytes and pinned source before bundling its snapshot; include `releases.json`, `packages/**` and `services/plugin-mcp/**` in build watch paths. Do not claim that the MCP snapshot or account installation is current until separately verified. Never downgrade based on a stale service snapshot.
