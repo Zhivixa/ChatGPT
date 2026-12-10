@@ -15,6 +15,8 @@ Optional root `AGENTS.md` may point readers to the collaboration rules; no indep
 
 `README.md`: purpose, scope and references. `CONTEXT.md`: current canonical working summary. `sessions/YYYY-MM-DD-<unique-slug>.md`: historical checkpoint. Add `DECISIONS.md` only if needed; reference decision IDs from checkpoints rather than maintaining redundant copies.
 
+For title alignment use the canonical human-readable subject heading, not the path slug; optional focus suffixes only at the user's preference. See [collaboration modes](collaboration-modes.md). Pending envelopes are separate from authoritative context; see [storage resilience](storage-resilience.md).
+
 ## CONTEXT.md template
 
 ```markdown

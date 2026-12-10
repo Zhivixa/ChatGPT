@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-collaboration",
-  "version": "0.6.0",
-  "description": "Hybrid plugin for chat-first collaboration, private subject checkpoints and read-only release checks through Zhivixa Plugin Services.",
+  "version": "0.7.0",
+  "description": "Hybrid plugin for chat-first collaboration, default collaboration preference, resilient private subject checkpoints and read-only release checks through Zhivixa Plugin Services.",
   "author": {
     "name": "Zhivixa"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "AI Collaboration",
         "shortDescription": "Context and continuity",
-        "longDescription": "Organize ongoing collaboration by subject, recover verified context, preserve decisions and save checkpoints using authorized private storage or a manual fallback. Includes multilingual guidance and simulated demos. Check public plugin releases and release notes through the shared Zhivixa MCP service, with direct public GitHub fallback. The service does not access private context or install updates.",
+        "longDescription": "Organize ongoing collaboration by subject, recover verified context, preserve decisions and save checkpoints using authorized private storage. Includes localized two-step setup, optional default collaboration guidance, subject title alignment and capability-aware deferred synchronization. Read-only public release checks use the shared Zhivixa MCP service or direct public GitHub fallback; the service does not access private context or install updates.",
         "developerName": "Zhivixa",
         "category": "Productivity",
         "capabilities": [],
@@ -78,7 +78,7 @@
         }
       },
       "publication": {
-        "release_notes": "Integrates the tested shared read-only Zhivixa Remote MCP service for release discovery, version comparison and release notes. Retains direct public GitHub fallback and existing private collaboration workflows. Updates require host support and user approval.",
+        "release_notes": "Adds localized two-step setup, opt-in default collaboration preference, capability-aware temporary checkpoint protection and on-use recovery, and canonical subject title guidance. No new server dependency. Host activation, durable fallback and direct chat renaming depend on supported capabilities.",
         "countries": []
       }
     }

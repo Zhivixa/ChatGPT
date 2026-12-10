@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-10
+
+- Two-step localized setup: Default/On-Demand mode and context storage.
+- Copy-ready Personalization instructions and native skill routing, without forced activation.
+- Capability-aware private temporary context, pending checkpoint recovery and idempotent on-use synchronization.
+- Canonical subject title alignment with safe manual fallback.
+- Preserves read-only update MCP, explicit authorization and manual access modes. Independent host testing pending.
+
 ## 0.6.0 — Hybrid submission candidate
 
 - Integrate the shared Cloudflare-hosted read-only MCP service for catalog, version checks and release notes.

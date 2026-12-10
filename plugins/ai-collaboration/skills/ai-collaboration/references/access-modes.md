@@ -8,6 +8,10 @@ AI Collaboration is designed for ordinary text chat. No special paid service, pl
 | Read-only | Authorized provider read access | Recover saved context; draft Markdown for manual saving |
 | Manual | Ordinary text chat; user-managed storage | Create summaries and checkpoints, manually save and provide them in later chats |
 
+## Temporary failure
+
+Connected or read-only access may become temporarily unavailable. Follow [storage resilience](storage-resilience.md): continue the current task, use only a verified approved private fallback for pending authorized checkpoints, and retry on a later relevant use. If no durable fallback is accessible, provide explicitly unsaved text. Do not claim chat history or Memory is a persistent cross-chat queue.
+
 ## Quick start without a connector (or without the plugin)
 
 1. Create a ChatGPT Project if available, name it for a topic, and start related chats there. Move eligible existing chats with the chat menu if supported. Storage subject folders do not move, group or export actual ChatGPT conversations.

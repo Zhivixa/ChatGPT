@@ -6,9 +6,13 @@ Hybrid plugin for chat-first collaboration and durable subject context in user-s
 
 Select the plugin and try **Overview**, **Help**, **Demo**, or **Getting Started** in your language. The [Getting Started & Help guide](skills/ai-collaboration/references/getting-started.md) includes a fictional walkthrough and conversational setup interview. Help and demo require no connector and make no writes. Installation alone does not guarantee an automatic welcome message. The first explicit welcome uses the user's language (English only if no language signal is available), everyday examples, and an invitation to set up private storage if none is known. Setup can be skipped for a no-write demo.
 
+## Two-step setup (0.7.0)
+
+Choose Collaboration Mode (Default recommended, or On-Demand), then configure private Context Storage. Default Mode provides localized copy-ready Custom Instructions and official Personalization guidance; it does not modify host settings or guarantee activation. Related chats use the canonical subject title when supported, otherwise the skill offers a suggested title. See [collaboration modes](skills/ai-collaboration/references/collaboration-modes.md).
+
 ## Choose your storage
 
-Read the [storage provider guide](skills/ai-collaboration/references/storage-providers.md). Choose one private repository or restricted folder, grant the official connection the required permissions where supported, and record the exact provider and root in your private instructions. Existing GitHub configurations remain valid. Never publish context to make it accessible. Google Drive can use native Docs or Markdown when supported; each provider must be checked for actual actions and private sharing. No automatic migration or synchronization.
+Read the [storage provider guide](skills/ai-collaboration/references/storage-providers.md). Choose one private repository or restricted folder, grant the official connection the required permissions where supported, and record the exact provider and root in your private instructions. Existing GitHub configurations remain valid. Never publish context to make it accessible. Google Drive can use native Docs or Markdown when supported; each provider must be checked for actual actions and private sharing. No automatic migration. An explicitly authorized, verified private host fallback can protect pending checkpoints during outages and retry them on a later relevant invocation; see [storage resilience](skills/ai-collaboration/references/storage-resilience.md). No background synchronization or guaranteed cross-chat persistence.
 
 ## Usage
 

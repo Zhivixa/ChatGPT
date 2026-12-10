@@ -1,11 +1,17 @@
 ---
 name: ai-collaboration
-description: Use for AI Collaboration help, overview, welcome, getting started, setup, demo, onboarding, choosing or changing a storage provider, checking or applying plugin updates, ongoing collaboration, starting or resuming a subject, recovering decisions, and session checkpoints. Skip external retrieval for unrelated one-off questions.
+description: Use for ongoing collaboration, continuing prior discussions or projects, recovering context, decisions, checkpoints, starting subjects, collaboration setup and mode changes, storage recovery, subject title alignment, help, demos and plugin updates. When a user prefers default collaboration, recognize these intents without requiring the plugin name. Answer unrelated one-off questions directly.
 ---
 
 # AI Collaboration
 
 Use ordinary Chat first; use Work only when requested or agreed. Group related chats in ChatGPT Projects when supported; do not claim to create, move or inspect chats unless a tool actually supports it. Use the user's language and preserve approved decisions. Read [context format](references/context-format.md) for subject and checkpoint layouts.
+
+## Default collaboration and subject continuity
+
+- Read [collaboration modes and titles](references/collaboration-modes.md) during setup, reconfiguration, relevant new-chat resume or title alignment. Default Mode is recommended and opt-in, subject to native host skill selection; On-Demand Mode requires user intent. No per-turn interception or host-wide guarantee. Respect opt-out, temporary chats and user-specific restrictions. Do not force setup or connector reads for unrelated one-off requests.
+- For a confidently matched existing subject, use its canonical name from CONTEXT.md/README.md and align the current chat title once where a supported, authorized current-chat rename action exists. Otherwise offer a copy-ready title and concise manual guidance; never claim a rename or use undocumented host APIs. Preserve user-custom titles; no chat-open event is assumed.
+- Read [storage resilience](references/storage-resilience.md) during storage setup, a relevant resume with pending records, or storage failure. Continue useful collaboration non-blockingly. Cache only authorized minimal context in an explicitly approved verified private host destination when supported. Queue authorized checkpoints with fallback consent; retry on a later relevant invocation. Never claim durable persistence, background sync or successful writes without evidence.
 
 ## Language selection
 
@@ -41,11 +47,13 @@ Use the explicit language requested by the user first. Otherwise prefer the lang
 
 ## Work and checkpoint
 
+- On a transient failure after an authorized checkpoint request, follow the resilience guide before falling back to copy-ready unsaved text. Keep the primary provider authoritative; reconcile pending records idempotently, verify checkpoint and current context, and never silently switch storage or discard pending data.
+
 - Keep technical project artifacts and source code in their owning repositories; store links and a concise collaboration summary centrally. Preserve prior approved scope, constraints and naming; distinguish proposals from approved decisions and actual results.
 - When the user requests a checkpoint, closes a session, or explicitly authorizes recording a work milestone, prepare a concise checkpoint, append it to the subject's sessions directory, and refresh CONTEXT.md and relevant indexes. A request to save a checkpoint authorizes those scoped writes, not unrelated edits. For a significant milestone without save authorization, offer to save it. Do not claim automatic background saving, full chat export, context-limit detection or guaranteed skill activation.
 - Include objective, verified results, approved decisions and rationale, unresolved questions, blockers, pending actions, exact next step, and source links/commit IDs when available. Clearly label unverified items. Preserve existing history; use unique session filenames and guarded writes. Prefer a single atomic commit when supported; otherwise verify each write and report partial failure. Never silently overwrite a concurrent change.
 - Save only necessary information authorized for the user's configured private storage root. Exclude credentials, tokens, secrets, sensitive personal data, customer data and restricted company content unless explicitly authorized and appropriate; prefer references and redaction. Do not copy full transcripts by default. Never broaden visibility or permissions.
-- After saving, read back the context and checkpoint, report links and a commit/revision ID if available. If the selected provider is unavailable or the target is missing, provide copy-ready Markdown for the checkpoint and current context separately, identify their intended paths, and state that neither was saved by the assistant. Offer the manual resume steps. Never claim persistence based only on memory.
+- After saving, read back the context and checkpoint, report links and a commit/revision ID if available. If the selected provider is unavailable, apply the authorized temporary fallback if verified; otherwise provide copy-ready Markdown for the checkpoint and current context separately, identify their intended paths, and state that neither was saved to primary storage. A missing or changed target must be resolved before retry. Offer the manual resume steps. Never claim persistence based only on memory.
 
 ## Resume in a new chat
 
