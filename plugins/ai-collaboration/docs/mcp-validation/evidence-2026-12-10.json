@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-10",
+  "provenance": "Sanitized transcription of selected fields visible in operator screenshots; JSON-RPC/SSE wrappers normalized and not retained in full. GitHub comparison separately obtained via connector. Not original raw response logs.",
+  "root_get": {
+    "service": "Zhivixa Plugin Services",
+    "status": "online",
+    "version": "1.0.2"
+  },
+  "mcp_browser_get": {
+    "jsonrpc": "2.0",
+    "error": {
+      "code": -32000,
+      "message": "Method not allowed."
+    },
+    "id": null
+  },
+  "initialize": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2025-03-26",
+      "capabilities": {
+        "tools": {
+          "listChanged": true
+        }
+      },
+      "serverInfo": {
+        "name": "Zhivixa Plugin Services",
+        "version": "1.0.2"
+      }
+    }
+  },
+  "discovery": {
+    "id": 2,
+    "tools": [
+      {
+        "name": "get_plugin_catalog",
+        "required": []
+      },
+      {
+        "name": "check_for_updates",
+        "required": [
+          "plugin_id",
+          "installed_version"
+        ]
+      },
+      {
+        "name": "get_release_notes",
+        "required": [
+          "plugin_id"
+        ]
+      }
+    ],
+    "observed_annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  "calls": [
+    {
+      "id": 9,
+      "tool": "get_plugin_catalog",
+      "arguments": {},
+      "http_status": 200,
+      "response_excerpt": {
+        "source": "GitHub deployment snapshot",
+        "catalog_commit": "96bcc8b30b7b0667f1b881707653d83413c603c4",
+        "releases": [
+          {
+            "id": "ai-collaboration",
+            "name": "AI Collaboration",
+            "version": "0.8.2",
+            "status": "release-ready",
+            "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+            "release_notes": [
+              "Storage-neutral current subject context and portable internal references; preserve historical facts.",
+              "One delimited localized Custom Instructions block with one active primary provider and replacement of stale AI Collaboration configuration.",
+              "Conflict detection and guarded migration cutover; validate routing, pending records, and destination resume before cleanup.",
+              "Two-step setup, consent, private fallback and read-only MCP retained; independent clean-install and live regression tests pending."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "tool": "get_release_notes",
+      "arguments": {
+        "plugin_id": "ai-collaboration"
+      },
+      "http_status": 200,
+      "response_excerpt": {
+        "id": "ai-collaboration",
+        "name": "AI Collaboration",
+        "version": "0.8.2",
+        "status": "release-ready",
+        "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+        "release_notes": [
+          "Storage-neutral current subject context and portable internal references; preserve historical facts.",
+          "One delimited localized Custom Instructions block with one active primary provider and replacement of stale AI Collaboration configuration.",
+          "Conflict detection and guarded migration cutover; validate routing, pending records, and destination resume before cleanup.",
+          "Two-step setup, consent, private fallback and read-only MCP retained; independent clean-install and live regression tests pending."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "tool": "check_for_updates",
+      "arguments": {
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.7.0"
+      },
+      "http_status": 200,
+      "response_excerpt": {
+        "plugin": "AI Collaboration",
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.7.0",
+        "latest_version": "0.8.2",
+        "catalog_commit": "96bcc8b30b7b0667f1b881707653d83413c603c4",
+        "version_basis": "latest verified release in deployed catalog",
+        "update_available": true,
+        "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+        "release_notes": [
+          "Storage-neutral current subject context and portable internal references; preserve historical facts.",
+          "One delimited localized Custom Instructions block with one active primary provider and replacement of stale AI Collaboration configuration.",
+          "Conflict detection and guarded migration cutover; validate routing, pending records, and destination resume before cleanup.",
+          "Two-step setup, consent, private fallback and read-only MCP retained; independent clean-install and live regression tests pending."
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "tool": "check_for_updates",
+      "arguments": {
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.8.1"
+      },
+      "http_status": 200,
+      "response_excerpt": {
+        "plugin": "AI Collaboration",
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.8.1",
+        "latest_version": "0.8.2",
+        "catalog_commit": "96bcc8b30b7b0667f1b881707653d83413c603c4",
+        "version_basis": "latest verified release in deployed catalog",
+        "update_available": true,
+        "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+        "release_notes": [
+          "Storage-neutral current subject context and portable internal references; preserve historical facts.",
+          "One delimited localized Custom Instructions block with one active primary provider and replacement of stale AI Collaboration configuration.",
+          "Conflict detection and guarded migration cutover; validate routing, pending records, and destination resume before cleanup.",
+          "Two-step setup, consent, private fallback and read-only MCP retained; independent clean-install and live regression tests pending."
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "tool": "check_for_updates",
+      "arguments": {
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.8.2"
+      },
+      "http_status": 200,
+      "response_excerpt": {
+        "plugin": "AI Collaboration",
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.8.2",
+        "latest_version": "0.8.2",
+        "catalog_commit": "96bcc8b30b7b0667f1b881707653d83413c603c4",
+        "version_basis": "latest verified release in deployed catalog",
+        "update_available": false,
+        "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+        "release_notes": [
+          "Storage-neutral current subject context and portable internal references; preserve historical facts.",
+          "One delimited localized Custom Instructions block with one active primary provider and replacement of stale AI Collaboration configuration.",
+          "Conflict detection and guarded migration cutover; validate routing, pending records, and destination resume before cleanup.",
+          "Two-step setup, consent, private fallback and read-only MCP retained; independent clean-install and live regression tests pending."
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "tool": "check_for_updates",
+      "arguments": {
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.8.3"
+      },
+      "http_status": 200,
+      "response_excerpt": {
+        "plugin": "AI Collaboration",
+        "plugin_id": "ai-collaboration",
+        "installed_version": "0.8.3",
+        "latest_version": "0.8.2",
+        "catalog_commit": "96bcc8b30b7b0667f1b881707653d83413c603c4",
+        "version_basis": "latest verified release in deployed catalog",
+        "update_available": false,
+        "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+        "release_notes": [
+          "Storage-neutral current subject context and portable internal references; preserve historical facts.",
+          "One delimited localized Custom Instructions block with one active primary provider and replacement of stale AI Collaboration configuration.",
+          "Conflict detection and guarded migration cutover; validate routing, pending records, and destination resume before cleanup.",
+          "Two-step setup, consent, private fallback and read-only MCP retained; independent clean-install and live regression tests pending."
+        ]
+      }
+    }
+  ],
+  "github": {
+    "catalog_commit": "96bcc8b30b7b0667f1b881707653d83413c603c4",
+    "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+    "catalog_blob_sha": "eead9781ab109cbc4b88b9f5971aa938bda48d4a",
+    "main_catalog_blob_sha": "eead9781ab109cbc4b88b9f5971aa938bda48d4a",
+    "manifest": {
+      "name": "ai-collaboration",
+      "version": "0.8.2"
+    }
+  },
+  "native_chatgpt": "not verified; unavailable in original session"
+}
