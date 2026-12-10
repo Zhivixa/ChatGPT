@@ -2,7 +2,7 @@
   "interface": {
     "displayName": "AI Collaboration",
     "shortDescription": "Context and continuity",
-    "longDescription": "Organize ongoing collaboration by subject, recover verified context, preserve decisions and save checkpoints using authorized GitHub, Google Drive or other supported private storage, with a manual fallback. Includes multilingual help, guided setup and simulated demos.",
+    "longDescription": "Organize ongoing collaboration by subject, recover verified context, preserve decisions and save checkpoints using authorized private storage or a manual fallback. Includes multilingual guidance and simulated demos. Check public plugin releases and release notes through the shared Zhivixa MCP service, with direct public GitHub fallback. The service does not access private context or install updates.",
     "developerName": "Zhivixa",
     "category": "Productivity",
     "capabilities": [],
@@ -14,8 +14,8 @@
     "composerIcon": "./assets/icon.png"
   },
   "name": "ai-collaboration",
-  "version": "0.5.0",
-  "description": "Skills-only plugin for chat-first collaboration, durable subject context and session checkpoints in user-selected private storage.",
+  "version": "0.6.0",
+  "description": "Hybrid plugin for chat-first collaboration, private subject checkpoints and read-only release checks through Zhivixa Plugin Services.",
   "author": {
     "name": "Zhivixa"
   },

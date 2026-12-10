@@ -19,6 +19,8 @@ Use the explicit language requested by the user first. Otherwise prefer the lang
 
 ## Update checks and consent
 
+- Prefer the shared Zhivixa Plugin Services MCP tools for public release information, following [update guide](references/updates.md). If the tools are unavailable or the snapshot is uncertain, fall back to direct public GitHub verification. Never send private collaboration data to the update service or claim it can install updates.
+
 - For plugin-scoped Check for Updates, Current Version, What's New, Update Plugin or equivalents, read [update guide](references/updates.md). Use its anonymous public source, verified-version rules, and guarded same-identity update workflow.
 - On normal plugin use, apply the default automatic/on-use check when due; on first explicit setup offer the optional shared daily check with the default schedule, no configuration questionnaire. Only create or edit a host task after explicit consent and supported capability verification. No background activity is triggered by installation. Manual checks always work when public retrieval is available. Never block the collaboration workflow over an update check.
 - Notify only about verified newer releases, localize the notice, and obtain explicit consent before any package mutation. Do not read or write private collaboration context to check for updates. Preserve existing configuration and scope.

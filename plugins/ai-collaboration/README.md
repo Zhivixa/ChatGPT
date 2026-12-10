@@ -1,6 +1,6 @@
 # AI Collaboration
 
-Skills-only plugin for chat-first collaboration and durable subject context in user-selected private storage. GitHub and Google Drive are the primary options; Dropbox, OneDrive and manual storage are alternatives. Actual connector capabilities vary by account and platform. No custom MCP, external server or autonomous agent is required.
+Hybrid plugin for chat-first collaboration and durable subject context in user-selected private storage. GitHub and Google Drive are the primary options; Dropbox, OneDrive and manual storage are alternatives. Actual connector capabilities vary by account and platform. No custom MCP, external server or autonomous agent is required.
 
 ## Getting started
 
@@ -22,4 +22,4 @@ The workflow itself does not require a paid service. Plugin and connector availa
 
 ## Updates
 
-Checks use the public [Zhivixa source](https://github.com/Zhivixa/ChatGPT) and its release catalog, when accessible anonymously. Automatic checks run when the plugin is used, daily checks are optional with one-time consent and host scheduling support, and manual checks are available on request. Installation does not start a background service. Updates require explicit approval and a supported same-identity update action; no GitHub connector is needed for public retrieval. See [update guide](skills/ai-collaboration/references/updates.md).
+Checks prefer the registered read-only Zhivixa Plugin Services MCP server, with direct public GitHub fallback. The MCP server only handles public release data; it cannot read private context or install updates. Checks use the public [Zhivixa source](https://github.com/Zhivixa/ChatGPT) and its release catalog, when accessible anonymously. Automatic checks run when the plugin is used, daily checks are optional with one-time consent and host scheduling support, and manual checks are available on request. Installation does not start a background service. Updates require explicit approval and a supported same-identity update action; no GitHub connector is needed for public retrieval. See [update guide](skills/ai-collaboration/references/updates.md).

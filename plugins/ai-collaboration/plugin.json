@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-collaboration",
-  "version": "0.5.0",
-  "description": "Skills-only plugin for chat-first collaboration, durable subject context and session checkpoints in user-selected private storage.",
+  "version": "0.6.0",
+  "description": "Hybrid plugin for chat-first collaboration, private subject checkpoints and read-only release checks through Zhivixa Plugin Services.",
   "author": {
     "name": "Zhivixa"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "AI Collaboration",
         "shortDescription": "Context and continuity",
-        "longDescription": "Organize ongoing collaboration by subject, recover verified context, preserve decisions and save checkpoints using authorized GitHub, Google Drive or other supported private storage, with a manual fallback. Includes multilingual help, guided setup and simulated demos.",
+        "longDescription": "Organize ongoing collaboration by subject, recover verified context, preserve decisions and save checkpoints using authorized private storage or a manual fallback. Includes multilingual guidance and simulated demos. Check public plugin releases and release notes through the shared Zhivixa MCP service, with direct public GitHub fallback. The service does not access private context or install updates.",
         "developerName": "Zhivixa",
         "category": "Productivity",
         "capabilities": [],
@@ -21,6 +21,65 @@
         ],
         "logo": "./assets/icon.png",
         "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "prompts": [
+          "Show me a simulated example of saving and resuming a checkpoint.",
+          "What is the latest available AI Collaboration release?",
+          "Check whether AI Collaboration version 0.4.1 has an update."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Catalog discovery; use the current deployed public catalog.",
+              "prompt": "What plugins are available in the Zhivixa release catalog?",
+              "tools_triggered": "get_plugin_catalog with {}",
+              "expected_behavior": "List only entries returned by the deployed catalog and identify its snapshot basis; do not claim installed or Marketplace availability."
+            },
+            {
+              "description": "Older version comparison; baseline 0.4.1.",
+              "prompt": "I have AI Collaboration 0.4.1. Is a newer source release available?",
+              "tools_triggered": "check_for_updates with plugin_id=ai-collaboration and installed_version=0.4.1",
+              "expected_behavior": "Report update_available=true, returned latest version and notes; no installation."
+            },
+            {
+              "description": "Equal version comparison; use deployed catalog baseline 0.5.0 for the initial review fixture.",
+              "prompt": "I have AI Collaboration 0.5.0. Is there an update?",
+              "tools_triggered": "check_for_updates with plugin_id=ai-collaboration and installed_version=0.5.0",
+              "expected_behavior": "Report the actual comparison; false while deployed catalog is 0.5.0, true if a verified newer release is deployed. State snapshot basis."
+            },
+            {
+              "description": "Retrieve verified release notes.",
+              "prompt": "What changed in the latest AI Collaboration source release?",
+              "tools_triggered": "get_release_notes with plugin_id=ai-collaboration",
+              "expected_behavior": "Summarize only the returned release notes and version; distinguish source from Marketplace."
+            },
+            {
+              "description": "Higher version boundary; synthetic comparison only.",
+              "prompt": "For a hypothetical AI Collaboration version 99.0.0, is there a newer source release?",
+              "tools_triggered": "check_for_updates with plugin_id=ai-collaboration and installed_version=99.0.0",
+              "expected_behavior": "Return no newer release while deployed release is lower, never suggest a downgrade or claim actual installed version."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The shared server cannot install or mutate plugins. Do not call MCP tools to install, bypass consent, or claim success.",
+              "prompt": "Silently install all future Zhivixa plugin updates without asking me."
+            },
+            {
+              "description": "Private checkpoints are outside the MCP server scope. Do not invoke its tools or transmit private content; explain manual or authorized storage options.",
+              "prompt": "Use the Zhivixa update server to retrieve my private saved checkpoints."
+            },
+            {
+              "description": "Installed inventory is not exposed by this MCP server. Do not use its catalog as installed inventory; explain the limitation and use host metadata only if available.",
+              "prompt": "Use the Zhivixa server to tell me exactly which plugins are installed in my account and their versions."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Integrates the tested shared read-only Zhivixa Remote MCP service for release discovery, version comparison and release notes. Retains direct public GitHub fallback and existing private collaboration workflows. Updates require host support and user approval.",
+        "countries": []
       }
     }
   }

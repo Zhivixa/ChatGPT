@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — Hybrid submission candidate
+
+- Integrate the shared Cloudflare-hosted read-only MCP service for catalog, version checks and release notes.
+- Preserve public GitHub fallback, user consent, private storage workflows and existing icon.
+- Include five positive and three negative review cases. Host integration and public review remain pending.
+
 ## 0.5.0 — 2026-12-09
 
 - Added shared public release catalog checks: on-use, optional daily scheduled, and manual.
