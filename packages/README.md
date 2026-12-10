@@ -4,6 +4,7 @@ Download the complete versioned ZIP (not the repository source ZIP). Verify SHA-
 
 | Plugin | Version | ZIP | Checksum |
 | --- | --- | --- | --- |
+| AI Collaboration | 0.7.0 | [Download ZIP](https://raw.githubusercontent.com/Zhivixa/ChatGPT/main/packages/ai-collaboration/0.7.0/ai-collaboration-0.7.0.zip) | [SHA-256](ai-collaboration/0.7.0/ai-collaboration-0.7.0.zip.sha256) |
 | AI Collaboration | 0.6.0 | [Download ZIP](https://raw.githubusercontent.com/Zhivixa/ChatGPT/main/packages/ai-collaboration/0.6.0/ai-collaboration-0.6.0.zip) | [SHA-256](ai-collaboration/0.6.0/ai-collaboration-0.6.0.zip.sha256) |
 
 [Package index](index.json) · [Approved release catalog](../releases.json). Downloadable source does not imply Marketplace publication or verified installation.
