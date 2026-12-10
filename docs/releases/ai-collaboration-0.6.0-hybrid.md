@@ -1,6 +1,6 @@
-# AI Collaboration 0.6.0 Hybrid submission candidate
+# AI Collaboration 0.6.0 Hybrid release
 
-Status: source candidate, not submitted or publicly approved. Current release catalog remains 0.5.0 pending candidate validation. MCP v1.0.2 passed four functional tests in Cloudflare Playground on 2026-12-09. Hybrid host integration, five positive/three negative review cases, actual scheduled execution and same-identity updates remain unverified.
+Status: approved for direct GitHub source distribution (2026-12-09). Exact validated source commit: 482ce8d6385cbbce856823fd3d140d1278138f2d. The same-identity private account update to 0.6.0 was saved and its manifest and MCP configuration verified by read-back. OpenAI MCP connection, three-tool discovery, scan without findings and domain verification were confirmed. The publisher reports that the Marketplace review was submitted; approval and publication remain pending. MCP v1.0.2 passed four functional tests in Cloudflare Playground. Independent-account installation, full Hybrid host review-case execution, actual scheduled execution and the new deployed catalog snapshot remain unverified.
 
 Listing: AI Collaboration; Context and continuity; Productivity; intended publisher Zhivixa; all available countries; no separate purchase/subscription or paid support. Prior listing pages were deployed for v0.4.1 but are not verified for this Hybrid release. Verify website, support, privacy and terms, and revise privacy/product wording to reflect the public MCP service. Do not make unverified retention or logging promises. Supply a real reviewer-accessible demo recording of the Hybrid version. No MCP login required. No legal attestations have been made.
 

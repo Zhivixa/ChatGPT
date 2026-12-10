@@ -4,16 +4,16 @@
     {
       "id": "ai-collaboration",
       "name": "AI Collaboration",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "status": "release-ready",
       "source_path": "plugins/ai-collaboration",
-      "source_url": "https://github.com/Zhivixa/ChatGPT/tree/e57d4c959d09245c3f4a1071be66ca0424aad4c0/plugins/ai-collaboration",
-      "source_commit": "e57d4c959d09245c3f4a1071be66ca0424aad4c0",
+      "source_url": "https://github.com/Zhivixa/ChatGPT/tree/482ce8d6385cbbce856823fd3d140d1278138f2d/plugins/ai-collaboration",
+      "source_commit": "482ce8d6385cbbce856823fd3d140d1278138f2d",
       "release_date": "2026-12-09",
       "release_notes": [
-        "Automatic update checks when used",
-        "Optional shared daily update check and manual checks",
-        "User-approved same-identity updates and custom icon"
+        "Shared read-only Zhivixa Remote MCP for release discovery, version comparison and release notes",
+        "Direct public GitHub fallback and existing private collaboration workflows preserved",
+        "Automatic on-use, optional daily and manual update checks; installation requires user approval and supported host actions"
       ]
     }
   ]
