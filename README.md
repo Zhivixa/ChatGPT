@@ -18,9 +18,6 @@ When a document serves both audiences, maintain one copy in the location that ow
 
 ## Plugins
 
-- [`plugins/software-development/`](plugins/software-development/) — Software Development plugin (v0.3.0)
-- [`plugins/project-management/`](plugins/project-management/) — Project Management plugin (v0.2.0)
-- [`plugins/documentation/`](plugins/documentation/) — Documentation plugin (v0.2.0)
 
 - [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.6.0, Hybrid) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
 
@@ -35,13 +32,13 @@ Each plugin directory contains its own manifest and bundled skills; older packag
 
 The accepted [Plugin Development, Release and Distribution Strategy](docs/PLUGIN-RELEASE-STRATEGY.md) governs all plugins.
 
-Install from the public source using ChatGPT and Plugin Creator, where supported. No GitHub connection is required for public retrieval. Use the [release catalog](releases.json) for released versions. GitHub changes alone do not update installed plugins. Public Marketplace distribution is optional for eligible plugins.
+Download a complete versioned plugin ZIP from [packages/](packages/README.md) or the [package index](packages/index.json). Verify SHA-256 and use ChatGPT and Plugin Creator where supported. If direct binary download is unavailable, download in your browser and attach the ZIP to ChatGPT. Source reconstruction is a fallback only. No GitHub connection is required for public retrieval. Use the [release catalog](releases.json) for released versions. GitHub changes alone do not update installed plugins. Public Marketplace distribution is optional for eligible plugins.
 
 ### Install AI Collaboration
 
 Copy this prompt into ChatGPT:
 
-> Find the latest verified release of AI Collaboration in https://github.com/Zhivixa/ChatGPT using releases.json and Plugin Creator. Create and install it if not already installed; if installed, verify its version and keep or update the same plugin identity with my approval. Never downgrade or create a duplicate.
+> Find the latest verified release of AI Collaboration in https://github.com/Zhivixa/ChatGPT using releases.json and packages/index.json. Download and verify its complete ZIP, then use Plugin Creator to create it if missing. Complete installation using the plugin page if required; if installed, verify its version and keep or update the same plugin identity with my approval. Never downgrade or create a duplicate.
 
 Requires a ChatGPT account with plugin creation available. The 0.6.0 GitHub source release is independent of the pending OpenAI Marketplace review. Independent account and scheduled-update tests remain pending.
 

@@ -30,3 +30,8 @@ These rules apply to all contributors and AI assistants, every plugin, and all f
 - Use the same plugin identity for compatible updates. Synchronize manifest versions, changelog, release records and exact source commits; distinguish private test releases from reviewed public releases.
 - Follow the user-approved update model and official ChatGPT controls. Allow on-use checks, manual checks and one shared daily host-scheduled check with explicit consent. Do not implement autonomous installation, external registration, or promise unsupported install actions. The approved optional shared read-only MCP service may expose public release data only; never require it for core skill workflows or store user data there. Host-controlled updates remain subject to platform behavior.
 - Verify the actual publication status before reporting a release as publicly available. Preserve existing user configuration and storage, and obtain consent for migrations or new permissions.
+
+## Mandatory downloadable release packages
+
+- Every plugin approved for distribution must have a complete versioned ZIP under `packages/<plugin-id>/<version>/`, its SHA-256 sidecar and a `packages/index.json` entry. Include hidden manifests, skills, references and original assets, with `plugin.json` at the archive root. Never overwrite different bytes for a published version. Bump the version for source changes; preserve older published packages.
+- Prefer downloading the archive over per-file source reconstruction. When host binary retrieval is unavailable, offer browser download and ZIP attachment. Do not distribute unapproved plugins; package creation, Marketplace publication and installation are distinct.
