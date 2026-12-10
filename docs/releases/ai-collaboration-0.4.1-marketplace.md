@@ -6,4 +6,32 @@ The candidate improves first-use guidance, language selection, private storage s
 
 The authenticated Zhivixa Plugins dashboard displayed its onboarding and upload controls with no listed plugin. No ZIP uploaded or review requested in this attempt. Public availability is unverified.
 
-Four listing fields lack verified public URLs for the plugin website, support, privacy policy and terms. The publisher has requested all countries and regions available in the Marketplace, with no additional geographic exclusions. This selection still needs to be applied and verified in the submission portal. Commerce declarations and verified publisher identity remain unconfirmed. No Marketplace scan or cross-device, Free-plan or private runtime acceptance test was performed in this attempt.
+Four listing fields lack verified public URLs for the plugin website, support, privacy policy and terms. The publisher has requested all countries and regions available in the Marketplace, with no additional geographic exclusions. This selection still needs to be applied and verified in the submission portal. The publisher confirmed that the plugin and support are free, with no separate purchases or subscriptions. The declaration still needs to be entered in the portal. Verified publisher identity remains unconfirmed. No Marketplace scan or cross-device, Free-plan or private runtime acceptance test was performed in this attempt.
+
+## Proposed public pages
+
+Private drafts for publisher approval. Before publication, supply a monitored support contact, confirm how support messages are retained and deleted, and insert the approved contact on the support page. Link the four public pages once deployed.
+
+### Product
+
+AI Collaboration by Zhivixa helps you pick up an ongoing subject in a new ChatGPT conversation. Ask it to summarize your decisions and next steps as a checkpoint. Save the checkpoint yourself or use an authorized storage connection, then bring it back when you resume. Try “Show me a simulated example of saving a checkpoint and continuing in another chat.”
+
+The plugin and support are free. Zhivixa charges no separate purchase or subscription fee.
+
+### Support
+
+For help with setup, saving a checkpoint or resuming a subject, contact Zhivixa through [approved support contact]. Include the plugin version, what you tried and what happened. A short example using fictional details is sufficient. Please leave out passwords, access tokens and private checkpoint contents.
+
+### Privacy policy
+
+AI Collaboration is a skills-only plugin for ChatGPT. When you ask it to create a checkpoint, ChatGPT uses the material you provide to prepare a summary. A checkpoint can contain names, decisions or other information from the conversation. Review it before saving or sharing it.
+
+In manual mode, you choose where to save the text. If you use a connected storage provider, such as Google Drive or GitHub, the connection uses the access you authorize. Sharing settings at the destination determine who can read the saved copy. To remove a checkpoint, delete it at its destination. Manage the original conversation and any connected accounts through their respective services.
+
+If you contact Zhivixa for help, Zhivixa uses the information you send to respond to your request. For privacy questions about information you sent to support, use the contact on the Support page.
+
+### Terms of use
+
+Zhivixa provides AI Collaboration and its support free of charge. You may use it for personal or professional work. Use only content and storage locations you have permission to access, and review generated summaries before relying on them or sharing them.
+
+Using the plugin does not transfer ownership of your content to Zhivixa. You control the copies you save and the permissions you grant. Your use of ChatGPT and any connected storage service is also subject to that service’s terms. For help, contact Zhivixa through the Support page.
