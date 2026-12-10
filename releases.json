@@ -4,22 +4,22 @@
     {
       "id": "ai-collaboration",
       "name": "AI Collaboration",
-      "version": "0.7.0",
+      "version": "0.8.2",
       "status": "release-ready",
       "source_path": "plugins/ai-collaboration",
-      "source_url": "https://github.com/Zhivixa/ChatGPT/tree/77cdcfdc1ee7586dfac3761c5199aaa6e613b833/plugins/ai-collaboration",
-      "source_commit": "77cdcfdc1ee7586dfac3761c5199aaa6e613b833",
+      "source_url": "https://github.com/Zhivixa/ChatGPT/tree/e495eef6ebfca41680870674f8762f2b04faa31f/plugins/ai-collaboration",
+      "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
       "release_date": "2026-12-10",
       "release_notes": [
-        "Localized two-step setup: Default/On-Demand Collaboration Mode and private Context Storage",
-        "Copy-ready Custom Instructions with Personalization guidance; native relevance-based skill routing",
-        "Authorized private fallback, pending checkpoint recovery and deferred on-use synchronization; manual fallback when unavailable",
-        "Canonical subject title alignment when supported, otherwise suggested title; no new MCP dependency"
+        "Storage-neutral current subject context and portable internal references; preserve historical facts.",
+        "One delimited localized Custom Instructions block with one active primary provider and replacement of stale AI Collaboration configuration.",
+        "Conflict detection and guarded migration cutover; validate routing, pending records, and destination resume before cleanup.",
+        "Two-step setup, consent, private fallback and read-only MCP retained; independent clean-install and live regression tests pending."
       ],
-      "archive_url": "https://raw.githubusercontent.com/Zhivixa/ChatGPT/main/packages/ai-collaboration/0.7.0/ai-collaboration-0.7.0.zip",
-      "archive_path": "packages/ai-collaboration/0.7.0/ai-collaboration-0.7.0.zip",
-      "archive_sha256": "31e1e8855843d3f790b5ef8f38862f0227fcfbfe5ddc780240513c0b4385680b",
-      "archive_size_bytes": 71214
+      "archive_url": "https://raw.githubusercontent.com/Zhivixa/ChatGPT/main/packages/ai-collaboration/0.8.2/ai-collaboration-0.8.2.zip",
+      "archive_path": "packages/ai-collaboration/0.8.2/ai-collaboration-0.8.2.zip",
+      "archive_sha256": "d9716a70587271f454c46b8c1c0ec479bb97c1d4a54e54272f2dd79644116fc8",
+      "archive_size_bytes": 104045
     }
   ]
 }

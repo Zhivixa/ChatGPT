@@ -4,6 +4,19 @@
     {
       "id": "ai-collaboration",
       "name": "AI Collaboration",
+      "version": "0.8.2",
+      "source_commit": "e495eef6ebfca41680870674f8762f2b04faa31f",
+      "source_path": "plugins/ai-collaboration",
+      "status": "approved-source-release",
+      "archive_path": "packages/ai-collaboration/0.8.2/ai-collaboration-0.8.2.zip",
+      "download_url": "https://raw.githubusercontent.com/Zhivixa/ChatGPT/main/packages/ai-collaboration/0.8.2/ai-collaboration-0.8.2.zip",
+      "sha256": "d9716a70587271f454c46b8c1c0ec479bb97c1d4a54e54272f2dd79644116fc8",
+      "size_bytes": 104045,
+      "file_count": 17
+    },
+    {
+      "id": "ai-collaboration",
+      "name": "AI Collaboration",
       "version": "0.7.0",
       "source_commit": "77cdcfdc1ee7586dfac3761c5199aaa6e613b833",
       "source_path": "plugins/ai-collaboration",
