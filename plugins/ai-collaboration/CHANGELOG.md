@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-09
+
+- Added shared public release catalog checks: on-use, optional daily scheduled, and manual.
+- Added explicit consent, verified-version comparison, guarded same-identity updates, and safe fallback when host tools are unavailable.
+- Added the approved custom Zhivixa icon and public publisher attribution.
+- Independent public retrieval, Free-account installation, scheduling and in-place update acceptance tests remain pending.
+
 ## 0.4.1 — 2026-12-09
 
 - Clarified language precedence, language-neutral launch prompts, and English fallback.

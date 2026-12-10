@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-collaboration",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Skills-only plugin for chat-first collaboration, durable subject context and session checkpoints in user-selected private storage.",
   "author": {
-    "name": "Plugin Contributors"
+    "name": "Zhivixa"
   },
   "extensions": {
     "com.openai": {
@@ -12,13 +12,15 @@
         "displayName": "AI Collaboration",
         "shortDescription": "Context and continuity",
         "longDescription": "Organize ongoing collaboration by subject, recover verified context, preserve decisions and save checkpoints using authorized GitHub, Google Drive or other supported private storage, with a manual fallback. Includes multilingual help, guided setup and simulated demos.",
-        "developerName": "Plugin Contributors",
+        "developerName": "Zhivixa",
         "category": "Productivity",
         "capabilities": [],
         "defaultPrompt": [
           "Show me how AI Collaboration can help.",
           "Resume my subject from its latest checkpoint."
-        ]
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
       }
     }
   }

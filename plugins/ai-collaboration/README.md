@@ -19,3 +19,7 @@ Read the [storage provider guide](skills/ai-collaboration/references/storage-pro
 ## Free-first and manual fallback
 
 The workflow itself does not require a paid service. Plugin and connector availability depend on the ChatGPT account and device. If installation or connector access is unavailable, use the [manual continuity guide](skills/ai-collaboration/references/access-modes.md) in ordinary chat. Organize actual chats using ChatGPT Projects when available; storage folders group summaries, not chat transcripts. Keep private user data out of public plugin source.
+
+## Updates
+
+Checks use the public [Zhivixa source](https://github.com/Zhivixa/ChatGPT) and its release catalog, when accessible anonymously. Automatic checks run when the plugin is used, daily checks are optional with one-time consent and host scheduling support, and manual checks are available on request. Installation does not start a background service. Updates require explicit approval and a supported same-identity update action; no GitHub connector is needed for public retrieval. See [update guide](skills/ai-collaboration/references/updates.md).

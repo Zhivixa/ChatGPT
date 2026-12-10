@@ -70,3 +70,7 @@ Offer at most two examples initially; expand only on request. Use fictional exam
 - No connector: "Prepare a checkpoint I can save myself." Return two labeled Markdown blocks for the current context and dated session, clearly marked unsaved. In the next chat, paste the saved context and ask to resume.
 
 For a first-use interview, ask one question at a time; if storage is unconfigured, offer the recommended storage setup immediately after the brief overview. Ask what the user wants to organize when relevant. Explain choices and safe defaults, including how to skip; do not treat silence as permission to create anything. Do not require technical vocabulary or configuration before showing a demo. Allow skipping setup and returning to help at any time.
+
+## Optional daily update check
+
+During first explicit setup, offer the default daily check described in [update guide](updates.md) with a simple Enable / Not now choice, noting schedule allowance and possible notifications. No user-entered schedule or repository URL is needed. Do not force it, create duplicates, or claim background execution without confirmation. On-use and manual checks remain available subject to host capability.

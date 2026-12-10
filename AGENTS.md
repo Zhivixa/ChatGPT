@@ -1,10 +1,10 @@
 # Plugin Development and Distribution Policy
 
-These rules apply to all contributors and AI assistants, every plugin, and all files and release assets in this repository. This repository is private and is the authoritative development and release-source repository. Treat all plugin packages as public-distribution artifacts regardless of repository visibility. Follow the accepted [Plugin Development, Release and Distribution Strategy](docs/PLUGIN-RELEASE-STRATEGY.md).
+These rules apply to all contributors and AI assistants, every plugin, and all files and release assets in this repository. This public repository is the authoritative development and release-source repository. Treat all plugin packages as public-distribution artifacts regardless of repository visibility. Follow the accepted [Plugin Development, Release and Distribution Strategy](docs/PLUGIN-RELEASE-STRATEGY.md).
 
 ## Generic by design
 
-- Build reusable, independently installable plugins for arbitrary users and organizations. Never hard-code a particular account, owner, organization, company, repository, workspace, project, customer, internal service, host, or resource identifier.
+- Build reusable, independently installable plugins for arbitrary users and organizations. Never hard-code user-specific account, owner, organization, company, repository, workspace, project, customer, internal service, host, or resource identifiers. The canonical public publisher name and public release-source locators are permitted provenance exceptions; they are not user configuration.
 - Resolve user-specific settings at runtime from the user's explicit configuration or authorized connection. Provide safe setup instructions, validate the target and permissions, and stop rather than guessing a private resource. No developer-owned account or private resource may be required for ordinary use.
 - Keep all personal and organization-specific context, preferences, session records, internal documentation, real examples, and configuration outside this repository and its packages. Use synthetic examples, neutral placeholders, and public documentation only. Never copy private conversation content into public source.
 - Do not include personal names, email addresses, contact information, internal identifiers, private URLs, customer data, credentials, tokens, secrets, or proprietary company material in source, comments, manifests, metadata, screenshots, tests, documentation, logs, or release assets. Use neutral contributor metadata and privacy-preserving commit identities where supported.
@@ -20,7 +20,7 @@ These rules apply to all contributors and AI assistants, every plugin, and all f
 
 ## Release and update rules
 
-- Keep this repository private. Publish approved, validated packages through the official OpenAI Marketplace, not from a public GitHub update endpoint. Never require end users to access this repository merely to install or update.
+- Distribute approved, validated skills-only releases via this public GitHub repository and its release catalog. Keep private user data separate. Official OpenAI Marketplace distribution is optional for eligible plugins. Public retrieval must not require a GitHub account or connector.
 - Use the same plugin identity for compatible updates. Synchronize manifest versions, changelog, release records and exact source commits; distinguish private test releases from reviewed public releases.
-- Follow the user-approved update model and official ChatGPT controls. Do not implement autonomous updates, an external registration/update service, or promise unsupported install actions. Host-controlled updates remain subject to platform behavior.
+- Follow the user-approved update model and official ChatGPT controls. Allow on-use checks, manual checks and one shared daily host-scheduled check with explicit consent. Do not implement autonomous installation, an external registration/update service, or promise unsupported install actions. Host-controlled updates remain subject to platform behavior.
 - Verify the actual publication status before reporting a release as publicly available. Preserve existing user configuration and storage, and obtain consent for migrations or new permissions.

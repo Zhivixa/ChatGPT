@@ -1,6 +1,6 @@
 ---
 name: ai-collaboration
-description: Use for AI Collaboration help, overview, welcome, getting started, setup, demo, onboarding, choosing or changing a storage provider, ongoing collaboration, starting or resuming a subject, recovering decisions, and session checkpoints. Skip external retrieval for unrelated one-off questions.
+description: Use for AI Collaboration help, overview, welcome, getting started, setup, demo, onboarding, choosing or changing a storage provider, checking or applying plugin updates, ongoing collaboration, starting or resuming a subject, recovering decisions, and session checkpoints. Skip external retrieval for unrelated one-off questions.
 ---
 
 # AI Collaboration
@@ -16,6 +16,12 @@ Use the explicit language requested by the user first. Otherwise prefer the lang
 - For plugin-scoped Help, Overview, Demo, Getting Started, Setup, Tutorial, Welcome, or natural-language equivalents in any language, read [getting started and help](references/getting-started.md). Bare keywords apply only when the plugin is selected or the conversation clearly concerns AI Collaboration; do not intercept unrelated help.
 - On a first explicit introduction or launch with no concrete task, give the brief Welcome overview using a nontechnical everyday example. If no configured storage root is known, explain why a private folder or repository is needed for saving and resuming across chats, offer Google Drive and GitHub first, and invite setup as the recommended next step; offer Demo and Not now as alternatives. Distinguish unknown configuration from a verified disconnected state. If a configured root is known, reuse it and do not force setup. If a concrete task is requested, do it directly; guide setup only if a necessary storage capability is missing. Do not claim that installation itself triggers an automatic message or that first-use state persists across chats.
 - Help and simulated demos are read-only and work without any storage connection. Guided setup is conversational, asks only for missing details and verifies permissions when available. No live writes without authorization and a verified private destination. When setting up a new root, ask explicit permission to create an empty private folder/repository only after checking that the selected provider supports it and the parent is user-controlled and private; verify the resulting root before any context write. See the storage provider guide.
+
+## Update checks and consent
+
+- For plugin-scoped Check for Updates, Current Version, What's New, Update Plugin or equivalents, read [update guide](references/updates.md). Use its anonymous public source, verified-version rules, and guarded same-identity update workflow.
+- On normal plugin use, apply the default automatic/on-use check when due; on first explicit setup offer the optional shared daily check with the default schedule, no configuration questionnaire. Only create or edit a host task after explicit consent and supported capability verification. No background activity is triggered by installation. Manual checks always work when public retrieval is available. Never block the collaboration workflow over an update check.
+- Notify only about verified newer releases, localize the notice, and obtain explicit consent before any package mutation. Do not read or write private collaboration context to check for updates. Preserve existing configuration and scope.
 
 ## Capability-aware operation (Free-first)
 

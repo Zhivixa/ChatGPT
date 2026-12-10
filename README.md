@@ -1,6 +1,6 @@
 # ChatGPT
 
-Private development and release-source repository for reusable ChatGPT skills and plugins. Approved plugin packages are distributed through the official OpenAI Marketplace.
+Public development and release-source repository for reusable Zhivixa ChatGPT skills and plugins.
 
 All contributions must follow the [Plugin Development and Distribution Policy](AGENTS.md). Plugins must be generic and configurable; personal and organization-specific data must remain outside this repository.
 
@@ -22,7 +22,7 @@ When a document serves both audiences, maintain one copy in the location that ow
 - [`plugins/project-management/`](plugins/project-management/) — Project Management plugin (v0.2.0)
 - [`plugins/documentation/`](plugins/documentation/) — Documentation plugin (v0.2.0)
 
-- [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.4.1) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
+- [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.5.0) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
 
 Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Versions above describe the source inventory, not verified public publication status. Each plugin has its own changelog.
 
@@ -30,7 +30,15 @@ Each plugin directory contains its own manifest and bundled skills; older packag
 
 The accepted [Plugin Development, Release and Distribution Strategy](docs/PLUGIN-RELEASE-STRATEGY.md) governs all plugins.
 
-Develop, version, validate and prepare release packages in this private repository. Submit approved packages through the official OpenAI publishing process. Users install and update through the official ChatGPT experience, without needing GitHub for distribution. Changes in GitHub alone do not update installed plugins. Package each plugin directory with `plugin.json` at the archive root; record source commit, release version, channel and verified publication status.
+Install from the public source using ChatGPT and Plugin Creator, where supported. No GitHub connection is required for public retrieval. Use the [release catalog](releases.json) for released versions. GitHub changes alone do not update installed plugins. Public Marketplace distribution is optional for eligible plugins.
+
+### Install AI Collaboration
+
+Copy this prompt into ChatGPT:
+
+> Find the AI Collaboration plugin in https://github.com/Zhivixa/ChatGPT and create and install it in my ChatGPT account.
+
+Requires a ChatGPT account with plugin creation available. Independent account and scheduled-update tests remain pending.
 
 Never commit credentials, API keys, access tokens, or other secrets.
 
