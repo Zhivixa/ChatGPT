@@ -12,7 +12,7 @@ A stateless, read-only Remote MCP server for public plugin release information. 
 
 ## Smoke tests
 
-- GET /health: expect service name, status online and version 1.0.0.
+- GET /health: expect service name, status online and version 1.0.1.
 - Connect MCP Inspector or an MCP-capable client to /mcp using Streamable HTTP, no authentication. Expect get_plugin_catalog, check_for_updates and get_release_notes.
 - Call check_for_updates with plugin_id ai-collaboration and installed_version 0.4.1: expect update_available true when 0.5.0 is current. Repeat with 0.5.0: expect false when 0.5.0 is current. Test an unknown plugin ID: expect an error.
 - To verify a domain in OpenAI, set OPENAI_APPS_CHALLENGE as a Worker runtime variable to the exact challenge token given by the submission portal. Deploy the setting, then GET the exact challenge URL provided by OpenAI. The response must be plain text and match the token. Never commit the value.
@@ -21,4 +21,4 @@ A stateless, read-only Remote MCP server for public plugin release information. 
 
 Catalog updates are fetched at runtime. Only source changes require a Worker redeployment. No autonomous installation or updater is implemented. Changes in MCP tools may require a new OpenAI scan or review. Hosting is free only within Cloudflare's applicable limits.
 
-The service uses the Cloudflare stateless MCP handler documented at https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/. Direct dependency versions are pinned; a lockfile and build validation remain pending until dependencies can be installed. The initial source is not a verified live deployment. Do not attach this endpoint to published plugin packages before testing it.
+The service uses the Cloudflare stateless MCP handler documented at https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/. Direct dependency versions are pinned; a lockfile and build validation remain pending until dependencies can be installed. Initial v1.0.0 deployment, public health endpoint and discovery of all three MCP tools were confirmed via Cloudflare screenshots on 2026-12-09. Catalog execution returned a generic release verification error. v1.0.1 adds fixed diagnostic codes, bounded requests and an anonymous GitHub Contents API fallback for failed raw file retrieval. Successful live execution of the new version remains unverified. Do not attach this endpoint to published plugin packages before testing it.

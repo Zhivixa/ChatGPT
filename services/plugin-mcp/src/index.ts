@@ -18,33 +18,90 @@ const catalogSchema = z.object({
   plugins: z.array(releaseSchema).max(100)
 });
 
+// Fixed publisher endpoints only. Never accept an arbitrary URL or token.
+const API_SOURCE = "https://api.github.com/repos/Zhivixa/ChatGPT/contents/";
+
+class ReleaseError extends Error {
+  constructor(public readonly code: string) {
+    super(code);
+    this.name = "ReleaseError";
+  }
+}
+
+async function fetchJson(url: string, accept: string, stage: string): Promise<unknown> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        redirect: "error",
+        headers: { Accept: accept, "User-Agent": "Zhivixa-Plugin-Services/1.0.1" },
+        signal: controller.signal
+      });
+    } catch {
+      throw new ReleaseError(stage + "_NETWORK");
+    }
+    if (!response.ok) throw new ReleaseError(stage + "_HTTP_" + response.status);
+    let body: string;
+    try {
+      body = await response.text();
+    } catch {
+      throw new ReleaseError(stage + "_BODY");
+    }
+    if (body.length > 256_000) throw new ReleaseError(stage + "_SIZE");
+    try {
+      return JSON.parse(body);
+    } catch {
+      throw new ReleaseError(stage + "_JSON");
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function readJson(path: string): Promise<unknown> {
-  const response = await fetch(SOURCE + path, {
-    redirect: "error",
-    headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(8000)
-  });
-  if (!response.ok) throw new Error("Public release data is unavailable.");
-  const body = await response.text();
-  if (body.length > 256_000) throw new Error("Release data exceeds the size limit.");
-  return JSON.parse(body);
+  const slash = path.indexOf("/");
+  const ref = path.slice(0, slash);
+  const file = path.slice(slash + 1);
+  const stage = file === "releases.json" ? "CATALOG" : "MANIFEST";
+  let primaryCode = stage + "_RAW_UNKNOWN";
+  try {
+    return await fetchJson(SOURCE + path, "application/json", stage + "_RAW");
+  } catch (error) {
+    if (error instanceof ReleaseError) primaryCode = error.code;
+  }
+  // Anonymous GitHub Contents API fallback. No authorization header or private access.
+  try {
+    return await fetchJson(
+      API_SOURCE + file + "?ref=" + encodeURIComponent(ref),
+      "application/vnd.github.raw+json",
+      stage + "_API"
+    );
+  } catch (error) {
+    const fallbackCode = error instanceof ReleaseError ? error.code : stage + "_API_UNKNOWN";
+    throw new ReleaseError(primaryCode + " / " + fallbackCode);
+  }
 }
 
 async function getCatalog() {
-  const catalog = catalogSchema.parse(await readJson("main/releases.json"));
+  const result = catalogSchema.safeParse(await readJson("main/releases.json"));
+  if (!result.success) throw new ReleaseError("CATALOG_SCHEMA");
+  const catalog = result.data;
   if (new Set(catalog.plugins.map(p => p.id)).size !== catalog.plugins.length)
-    throw new Error("Duplicate plugin identifiers in catalog.");
+    throw new ReleaseError("CATALOG_DUPLICATE_ID");
   return catalog.plugins;
 }
 
 async function findRelease(id: string) {
   const release = (await getCatalog()).find(p => p.id === id);
-  if (!release) throw new Error("No released plugin matches that identifier.");
-  const manifest = z.object({name: pluginId, version}).parse(
+  if (!release) throw new ReleaseError("PLUGIN_NOT_FOUND");
+  const result = z.object({name: pluginId, version}).safeParse(
     await readJson(release.source_commit + "/plugins/" + release.id + "/plugin.json")
   );
-  if (manifest.name !== release.id || manifest.version !== release.version)
-    throw new Error("Pinned release manifest does not match the catalog.");
+  if (!result.success) throw new ReleaseError("MANIFEST_SCHEMA");
+  if (result.data.name !== release.id || result.data.version !== release.version)
+    throw new ReleaseError("MANIFEST_MISMATCH");
   return release;
 }
 
@@ -67,17 +124,20 @@ async function respond(action: () => Promise<unknown>) {
   try {
     return { content: [{ type: "text" as const, text: JSON.stringify(await action()) }] };
   } catch (error) {
-    // No request data, user context, or upstream response body is logged.
+    // Only fixed diagnostic codes, never request arguments or upstream bodies.
+    const code = error instanceof ReleaseError ? error.code : "INTERNAL_ERROR";
+    console.warn("release_lookup_failed", code);
     return {
       isError: true,
       content: [{ type: "text" as const, text:
-        "Could not verify the requested public release. Check the plugin identifier or try again later. Update status is unknown." }]
+        "Could not verify the requested public release. Diagnostic: " + code +
+        ". Update status is unknown." }]
     };
   }
 }
 
 function createServer() {
-  const server = new McpServer({ name: "Zhivixa Plugin Services", version: "1.0.0" });
+  const server = new McpServer({ name: "Zhivixa Plugin Services", version: "1.0.1" });
   server.registerTool("get_plugin_catalog", {
     description: "Read the public Zhivixa source release catalog. This is not the user's installed plugin inventory or evidence of Marketplace publication.",
     inputSchema: z.object({}), annotations
@@ -116,7 +176,7 @@ export default {
       });
     }
     if (request.method === "GET" && (path === "/" || path === "/health")) {
-      return Response.json({ service: "Zhivixa Plugin Services", status: "online", version: "1.0.0" });
+      return Response.json({ service: "Zhivixa Plugin Services", status: "online", version: "1.0.1" });
     }
     if (path === "/mcp") return handler(request, env, ctx);
     return new Response("Not found", { status: 404 });
