@@ -1,12 +1,13 @@
 {
   "name": "zhivixa-plugin-services",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "check": "wrangler deploy --dry-run --outdir dist"
+    "dev": "npm run prepare:catalog && wrangler dev",
+    "deploy": "npm run prepare:catalog && wrangler deploy",
+    "check": "npm run prepare:catalog && wrangler deploy --dry-run --outdir dist",
+    "prepare:catalog": "node scripts/prepare-catalog.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",
