@@ -10,7 +10,7 @@ Four listing fields lack verified public URLs for the plugin website, support, p
 
 ## Proposed public pages
 
-Private drafts for publisher approval. Before publication, supply a monitored support contact, confirm how support messages are retained and deleted, and insert the approved contact on the support page. Link the four public pages once deployed.
+Private drafts for publisher approval. The publisher approved the support email below for public display. Before publication, confirm the support-message retention and deletion practices. Link the four public pages once deployed.
 
 ### Product
 
@@ -20,7 +20,7 @@ The plugin and support are free. Zhivixa charges no separate purchase or subscri
 
 ### Support
 
-For help with setup, saving a checkpoint or resuming a subject, contact Zhivixa through [approved support contact]. Include the plugin version, what you tried and what happened. A short example using fictional details is sufficient. Please leave out passwords, access tokens and private checkpoint contents.
+For help with setup, saving a checkpoint or resuming a subject, contact Zhivixa at [sabzali.info@gmail.com](mailto:sabzali.info@gmail.com). Include the plugin version, what you tried and what happened. A short example using fictional details is sufficient. Please leave out passwords, access tokens and private checkpoint contents.
 
 ### Privacy policy
 
