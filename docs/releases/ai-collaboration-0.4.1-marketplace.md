@@ -6,4 +6,4 @@ The candidate improves first-use guidance, language selection, private storage s
 
 The authenticated Zhivixa Plugins dashboard displayed its onboarding and upload controls with no listed plugin. No ZIP uploaded or review requested in this attempt. Public availability is unverified.
 
-Four listing fields lack verified public URLs for the plugin website, support, privacy policy and terms. Country targeting, commerce declarations and verified publisher identity remain unconfirmed. No Marketplace scan or cross-device, Free-plan or private runtime acceptance test was performed in this attempt.
+Four listing fields lack verified public URLs for the plugin website, support, privacy policy and terms. The publisher has requested all countries and regions available in the Marketplace, with no additional geographic exclusions. This selection still needs to be applied and verified in the submission portal. Commerce declarations and verified publisher identity remain unconfirmed. No Marketplace scan or cross-device, Free-plan or private runtime acceptance test was performed in this attempt.
