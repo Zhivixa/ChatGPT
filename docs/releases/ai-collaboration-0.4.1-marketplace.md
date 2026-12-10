@@ -10,7 +10,7 @@ Four listing fields lack verified public URLs for the plugin website, support, p
 
 ## Proposed public pages
 
-Private drafts for publisher approval. The publisher approved the support email below for public display. Before publication, confirm the support-message retention and deletion practices. Link the four public pages once deployed.
+Private drafts for publisher approval. The publisher approved the support email below for public display. The publisher also approved the support-message retention and deletion-request wording in the privacy policy draft. Link the four public pages once deployed.
 
 ### Product
 
@@ -28,7 +28,7 @@ AI Collaboration is a skills-only plugin for ChatGPT. When you ask it to create 
 
 In manual mode, you choose where to save the text. If you use a connected storage provider, such as Google Drive or GitHub, the connection uses the access you authorize. Sharing settings at the destination determine who can read the saved copy. To remove a checkpoint, delete it at its destination. Manage the original conversation and any connected accounts through their respective services.
 
-If you contact Zhivixa for help, Zhivixa uses the information you send to respond to your request. For privacy questions about information you sent to support, use the contact on the Support page.
+If you contact Zhivixa for help, Zhivixa uses the information you send to respond to your request. We keep support messages for as long as needed to respond to your request and follow up. To request deletion of your message, email [sabzali.info@gmail.com](mailto:sabzali.info@gmail.com).
 
 ### Terms of use
 
