@@ -6,11 +6,11 @@ The candidate improves first-use guidance, language selection, private storage s
 
 The authenticated Zhivixa Plugins dashboard displayed its onboarding and upload controls with no listed plugin. No ZIP uploaded or review requested in this attempt. Public availability is unverified.
 
-Four listing fields lack verified public URLs for the plugin website, support, privacy policy and terms. The publisher has requested all countries and regions available in the Marketplace, with no additional geographic exclusions. This selection still needs to be applied and verified in the submission portal. The publisher confirmed that the plugin and support are free, with no separate purchases or subscriptions. The declaration still needs to be entered in the portal. Verified publisher identity remains unconfirmed. No Marketplace scan or cross-device, Free-plan or private runtime acceptance test was performed in this attempt.
+The initial candidate lacked four listing URLs; the updated package below includes all four. The publisher has requested all countries and regions available in the Marketplace, with no additional geographic exclusions. This selection still needs to be applied and verified in the submission portal. The publisher confirmed that the plugin and support are free, with no separate purchases or subscriptions. The declaration still needs to be entered in the portal. Verified publisher identity remains unconfirmed. No Marketplace scan or cross-device, Free-plan or private runtime acceptance test was performed in this attempt.
 
-## Proposed public pages
+## Approved public pages
 
-Private drafts for publisher approval. The publisher approved the support email below for public display. The publisher also approved the support-message retention and deletion-request wording in the privacy policy draft. Link the four public pages once deployed.
+The publisher approved the following text for public release. The public site deployment succeeded at https://zhivixa-ai-collaboration.flowylime16384.chatgpt.site/ with support.html, privacy.html and terms.html. The updated Marketplace ZIP includes these URLs and unrestricted country targeting. SHA-256: 54931880358b0722e69bd144aface535473bff1b91cdc3b0c91eeab28b487530.
 
 ### Product
 
