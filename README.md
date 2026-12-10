@@ -26,6 +26,10 @@ When a document serves both audiences, maintain one copy in the location that ow
 
 Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Versions above describe the source inventory, not verified public publication status. Each plugin has its own changelog.
 
+## Shared services
+
+- [Zhivixa Plugin Services](services/plugin-mcp/) — optional read-only Remote MCP service for public release information. Deployment and live verification pending.
+
 ## Publishing
 
 The accepted [Plugin Development, Release and Distribution Strategy](docs/PLUGIN-RELEASE-STRATEGY.md) governs all plugins.

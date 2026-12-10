@@ -1,0 +1,24 @@
+# Zhivixa Plugin Services
+
+A stateless, read-only Remote MCP server for public plugin release information. It uses Cloudflare Workers and the public release catalog. No account connection, OAuth, API keys, user data, database, Durable Objects or background jobs are required. The service does not install plugins or detect installed versions. Its use in plugins is optional, with public GitHub retrieval as a fallback.
+
+## Deploy using Cloudflare Workers Builds
+
+1. In Workers & Pages, select Create application, then connect a GitHub repository (not Pages).
+2. Authorize only this repository and select Zhivixa/ChatGPT.
+3. Set Worker name to plugin-services, production branch to main, root directory to services/plugin-mcp, build command blank, deploy command to npm run deploy. Allow the default build token and dependency installation. Disable non-production builds if not needed.
+4. Deploy. Under Settings > Domains & Routes, confirm the workers.dev route is enabled. Use the assigned hostname, not an assumed name.
+5. Under Settings > Build, set build watch paths to services/plugin-mcp/**. Keep the Workers Free plan.
+
+## Smoke tests
+
+- GET /health: expect service name, status online and version 1.0.0.
+- Connect MCP Inspector or an MCP-capable client to /mcp using Streamable HTTP, no authentication. Expect get_plugin_catalog, check_for_updates and get_release_notes.
+- Call check_for_updates with plugin_id ai-collaboration and installed_version 0.4.1: expect update_available true when 0.5.0 is current. Repeat with 0.5.0: expect false when 0.5.0 is current. Test an unknown plugin ID: expect an error.
+- To verify a domain in OpenAI, set OPENAI_APPS_CHALLENGE as a Worker runtime variable to the exact challenge token given by the submission portal. Deploy the setting, then GET the exact challenge URL provided by OpenAI. The response must be plain text and match the token. Never commit the value.
+
+## Maintenance
+
+Catalog updates are fetched at runtime. Only source changes require a Worker redeployment. No autonomous installation or updater is implemented. Changes in MCP tools may require a new OpenAI scan or review. Hosting is free only within Cloudflare's applicable limits.
+
+The service uses the Cloudflare stateless MCP handler documented at https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/. Direct dependency versions are pinned; a lockfile and build validation remain pending until dependencies can be installed. The initial source is not a verified live deployment. Do not attach this endpoint to published plugin packages before testing it.
