@@ -24,6 +24,6 @@ Manual mode is not automatic synchronization. If the user has read-only access, 
 
 ## Capability check
 
-For setup, confirm only the capabilities needed: plugin availability if relevant, whether Projects are available, whether the selected provider connection is present and authorized, and whether the target is private with the required permission. A missing capability affects only that operation; keep Help, Demo and copy-ready checkpoint drafting usable. Avoid account probing for a fictional demo. Direct users to current official help when platform capabilities vary.
+For setup, confirm only the capabilities needed: whether the selected provider connection is present and authorized, and whether the target is private with the required permission. A missing capability affects only that operation; keep Help, Demo and copy-ready checkpoint drafting usable. Avoid account probing for a fictional demo. Direct users to current official help when platform capabilities vary.
 
 See [storage providers](storage-providers.md) for provider selection, exact destination checks and format mapping.

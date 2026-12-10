@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "zhivixa-plugin-services": {
+      "type": "streamable-http",
+      "url": "https://plugin-services.zhivixa.workers.dev/mcp",
+      "headers": {},
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

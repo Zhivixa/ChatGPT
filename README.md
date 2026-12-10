@@ -19,7 +19,7 @@ When a document serves both audiences, maintain one copy in the location that ow
 ## Plugins
 
 
-- [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.6.0, Hybrid) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
+- [`plugins/ai-collaboration/`](plugins/ai-collaboration/) — AI Collaboration plugin (v0.8.2, Hybrid) — overview, guided setup, demos, and durable subject checkpoints in user-selected private storage (GitHub, Google Drive, and other supported providers).
 
 Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Versions above describe the source inventory, not verified public publication status. Each plugin has its own changelog.
 
@@ -40,7 +40,7 @@ Copy this prompt into ChatGPT:
 
 > Find the latest verified release of AI Collaboration in https://github.com/Zhivixa/ChatGPT using releases.json and packages/index.json. Download and verify its complete ZIP, then use Plugin Creator to create it if missing. Complete installation using the plugin page if required; if installed, verify its version and keep or update the same plugin identity with my approval. Never downgrade or create a duplicate.
 
-Requires a ChatGPT account with plugin creation available. The 0.6.0 GitHub source release is independent of the pending OpenAI Marketplace review. Independent account and scheduled-update tests remain pending.
+Requires a ChatGPT account with plugin creation available. The GitHub source release is independent of OpenAI Marketplace publication. Independent account and scheduled-update tests remain pending.
 
 Never commit credentials, API keys, access tokens, or other secrets.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-collaboration",
-  "version": "0.7.0",
+  "version": "0.8.2",
   "description": "Hybrid plugin for chat-first collaboration, default collaboration preference, resilient private subject checkpoints and read-only release checks through Zhivixa Plugin Services.",
   "author": {
     "name": "Zhivixa"
@@ -78,7 +78,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds localized two-step setup, opt-in default collaboration preference, capability-aware temporary checkpoint protection and on-use recovery, and canonical subject title guidance. No new server dependency. Host activation, durable fallback and direct chat renaming depend on supported capabilities.",
+        "release_notes": "Provider-independent context and one delimited configuration block; guarded migration and configuration conflict checks. Two-step setup retained. Independent clean-install and live migration regression tests pending.",
         "countries": []
       }
     }

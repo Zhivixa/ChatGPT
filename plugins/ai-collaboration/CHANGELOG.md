@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.8.2 — 2026-12-10
+
+- Storage-neutral current subject context and portable internal references; preserve historical facts.
+- One delimited, localized Custom Instructions block with exactly one active primary provider and explicit replacement instructions.
+- Conflict detection and guarded migration cutover; validate active routing, pending records, and destination resume before cleanup.
+- Preserve two-step setup, consent, private fallback and read-only MCP; independent clean-install and live regression tests pending.
+- Validate release version, pinned source, archive checksum and catalog before distribution; never downgrade.
+
+## 0.8.1 — 2026-12-10
+
+- Combine mode, storage, explicit-save policy, conditional private fallback and on-use recovery in one localized Custom Instructions block. Obtain one saved confirmation; no additional setup questions.
+- Defer fallback verification/provisioning until needed; respect opt-out, privacy, scoped consent and unsupported capabilities. Preserve storage migration from 0.8.0.
+- Clean-install and live cross-provider migration tests remain pending.
+
+## 0.8.0 — 2026-12-10
+
+- Enforce exactly two onboarding steps; provide Custom Instructions and obtain saved confirmation, then stop. No optional feature questions or test offers.
+- Defer temporary protection, recovery, scheduled checks and tests to separately requested post-setup use or real need.
+- Add capability-aware Change Storage, Migrate AI Context and Move AI Context with inventory, conversion, read-back, conflict handling, confirmed cutover and separate cleanup approval.
+- Correct running-version reference; preserve existing public read-only MCP and private storage settings. Live clean-install and cross-provider migration acceptance remain pending.
+
 ## 0.7.0 — 2026-12-10
 
 - Two-step localized setup: Default/On-Demand mode and context storage.

@@ -17,6 +17,10 @@ Optional root `AGENTS.md` may point readers to the collaboration rules; no indep
 
 For title alignment use the canonical human-readable subject heading, not the path slug; optional focus suffixes only at the user's preference. See [collaboration modes](collaboration-modes.md). Pending envelopes are separate from authoritative context; see [storage resilience](storage-resilience.md).
 
+## Storage-independent context
+
+Follow [configuration consistency](configuration-consistency.md). Keep operational provider/root/format and authority rules in private configuration, not subject summaries. Use configured context storage and stable logical references for next actions; preserve historical provider facts and external source links. Correct legacy routing text only with authorized guarded changes; never erase history.
+
 ## CONTEXT.md template
 
 ```markdown
