@@ -18,9 +18,15 @@ These rules apply to all contributors and AI assistants, every plugin, and all f
 - Keep development source and private user configuration separate. Do not publish, share, or change visibility of private resources. Public source does not by itself establish availability in an app's plugin directory; follow the applicable distribution and review process.
 - Any exception requires a policy change approved by the repository owner; do not silently bypass these rules.
 
+## Shared update-management architecture (required)
+
+- Follow [ADR-001: Shared Plugin Update Management Core](docs/ADR-001-SHARED-PLUGIN-UPDATE-CORE.md) for every new plugin and future approved release. Use the single shared Zhivixa Plugin Services MCP endpoint (https://plugin-services.zhivixa.workers.dev/mcp) and the authoritative releases.json catalog. Do not create a separate update service per plugin. Exceptions require owner approval.
+- Include the shared MCP configuration where the target host supports it and bundle the update workflow instructions in each package. Core skill functionality must remain usable without MCP. Use public GitHub as fallback for release checks; do not require private data, a GitHub connector or user registration for this purpose.
+- Use verified build-time catalog snapshots; do not restore runtime GitHub requests in the Worker without an approved architecture change. Confirm catalog-triggered deployments and release freshness before claiming availability. Preserve explicit user consent and same-identity updates. Existing releases are migrated in their next approved release, not silently altered.
+
 ## Release and update rules
 
-- Distribute approved, validated skills-only releases via this public GitHub repository and its release catalog. Keep private user data separate. Official OpenAI Marketplace distribution is optional for eligible plugins. Public retrieval must not require a GitHub account or connector.
+- Distribute approved, validated plugin releases via this public GitHub repository and its release catalog. Keep private user data separate. Official OpenAI Marketplace distribution is optional for eligible plugins. Public retrieval must not require a GitHub account or connector.
 - Use the same plugin identity for compatible updates. Synchronize manifest versions, changelog, release records and exact source commits; distinguish private test releases from reviewed public releases.
 - Follow the user-approved update model and official ChatGPT controls. Allow on-use checks, manual checks and one shared daily host-scheduled check with explicit consent. Do not implement autonomous installation, external registration, or promise unsupported install actions. The approved optional shared read-only MCP service may expose public release data only; never require it for core skill workflows or store user data there. Host-controlled updates remain subject to platform behavior.
 - Verify the actual publication status before reporting a release as publicly available. Preserve existing user configuration and storage, and obtain consent for migrations or new permissions.

@@ -28,7 +28,8 @@ Each plugin directory contains its own manifest and bundled skills; older packag
 
 ## Shared services
 
-- [Zhivixa Plugin Services](services/plugin-mcp/) — optional read-only Remote MCP service for public release information. Deployment and live verification pending.
+- [Zhivixa Plugin Services](services/plugin-mcp/) — the standard shared update-management core for all current and future plugins, hosted on Cloudflare Workers. Service v1.0.2 passed live catalog, version comparison and release notes tests. Optional at runtime, with public GitHub fallback.
+- [Shared Plugin Update Management Core — ADR-001](docs/ADR-001-SHARED-PLUGIN-UPDATE-CORE.md) — mandatory development and release architecture. Existing packages adopt it in their next approved releases.
 
 ## Publishing
 
