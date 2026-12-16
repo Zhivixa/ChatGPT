@@ -25,6 +25,8 @@ Canonical source: this repository. No separate framework repository or npm publi
 
 ## Integration paths
 
+![MCP connections](assets/mcp-connections.svg)
+
 | Plugin type | Host connection | Release lookup |
 | --- | --- | --- |
 | Skills-only | None required; shared update MCP optional | Shared catalog or public GitHub fallback |
