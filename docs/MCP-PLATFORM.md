@@ -23,6 +23,16 @@ Canonical source: this repository. No separate framework repository or npm publi
 | 6 | Test source, transport, host compatibility and permissions; deploy independently only after approval. |
 | 7 | Register validated releases in the existing catalog; preserve explicit installation consent. |
 
+## Integration paths
+
+| Plugin type | Host connection | Release lookup |
+| --- | --- | --- |
+| Skills-only | None required; shared update MCP optional | Shared catalog or public GitHub fallback |
+| Operational MCP | Verified plugin-specific endpoint | Shared update bridge or direct shared MCP when host supports both |
+| Private operations | Authenticated endpoint after security review | Public release-only bridge, no forwarded tokens |
+
+Use the [framework consumer imports](../shared/mcp-gateway/README.md#consumer-imports) and [ORAX Worker source](../services/orax-mcp/src/index.ts) as the reusable pattern. Build from a full repository checkout; do not copy the framework into plugin packages.
+
 ## Boundaries
 
 - The framework has no runtime, credentials or user storage.
