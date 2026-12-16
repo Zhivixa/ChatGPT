@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "orax",
+  "version": "0.1.0",
+  "description": "Development candidate: modular AI collaboration, conversation and project continuity, and independently composable domain skills.",
+  "author": {
+    "name": "Zhivixa"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ORAX",
+        "shortDescription": "Modular AI collaboration",
+        "longDescription": "Recover authorized context, continue projects, and select relevant independent domain capabilities. Development candidate; operational MCP and migration are not yet available.",
+        "developerName": "Zhivixa",
+        "category": "Productivity",
+        "capabilities": []
+      }
+    }
+  }
+}
