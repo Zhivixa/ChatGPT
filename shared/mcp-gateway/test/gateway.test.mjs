@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createGateway,GatewayError} from "../src/index.mjs";
+const schema = {parse(v){if(!v||typeof v!=="object"||Array.isArray(v)||Object.keys(v).some(k=>k!=="id")||typeof v.id!=="string")throw Error("invalid");return {id:v.id}}};
+const tool = (extra={})=>({name:"read_item",description:"Read one item",access:"public",readOnly:true,input:schema,output:schema,run:async v=>v,...extra});
+const code = r=>r.content[0].text;
+test("public tool validated and returned",async()=>assert.deepEqual(JSON.parse(code(await createGateway({tools:[tool()]}).invoke("read_item",{id:"a"}))),{id:"a"}));
+test("unknown tool and unrecognized input denied",async()=>{const g=createGateway({tools:[tool()]});assert.equal(code(await g.invoke("other",{})),"UNKNOWN_TOOL");assert.equal(code(await g.invoke("read_item",{id:"a",token:"secret"})),"INVALID_INPUT")});
+test("duplicate and public mutation rejected",()=>{assert.throws(()=>createGateway({tools:[tool(),tool()]}));assert.throws(()=>createGateway({tools:[tool({readOnly:false})]}))});
+test("private tool not advertised and absent auth denied",async()=>{const g=createGateway({tools:[tool({access:"protected"})]});assert.equal(g.listPublic().length,0);assert.equal(code(await g.invoke("read_item",{id:"a",tenant:"forged"})),"UNAUTHENTICATED")});
+test("tenant decision uses verified principal and validated input",async()=>{let ran=0;const g=createGateway({tools:[tool({access:"protected",run:async v=>{ran++;return v}})],authenticate:async()=>({subject:"u",tenant:"t"}),authorize:async(p,n,i)=>p.tenant==="t"&&i.id==="allowed"});assert.equal(code(await g.invoke("read_item",{id:"other"})),"FORBIDDEN");assert.equal(ran,0);assert.equal(JSON.parse(code(await g.invoke("read_item",{id:"allowed"}))).id,"allowed");assert.equal(ran,1)});
+test("truthy authorization is not approval",async()=>{const g=createGateway({tools:[tool({access:"protected"})],authenticate:async()=>({subject:"u",tenant:"t"}),authorize:async()=>1});assert.equal(code(await g.invoke("read_item",{id:"a"})),"FORBIDDEN")});
+test("errors and invalid output are redacted",async()=>{for(const [run,expected] of [[async()=>{throw Error("private token")},"UNAVAILABLE"],[async()=>({secret:"private"}),"INVALID_OUTPUT"],[async()=>{throw new GatewayError("UNAVAILABLE")},"UNAVAILABLE"]])assert.equal(code(await createGateway({tools:[tool({run})]}).invoke("read_item",{id:"a"})),expected)});
