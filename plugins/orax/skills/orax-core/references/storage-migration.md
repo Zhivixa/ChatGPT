@@ -1,6 +1,6 @@
 # Change Storage / Migrate AI Context
 
-Post-setup workflow only; require explicitly enabled personal persistence and separate migration authorization. Recognize natural-language equivalents in the user's language. Never add this to first-run onboarding. Use official connected providers, not the public release MCP. User must connect both accounts and grant necessary scoped access; verify capability, do not request tokens or broaden access. Manual mode is supported with user-assisted export/import and verification, not automatic transfer.
+Post-setup workflow only; require separate migration authorization. Connected personal-store access requires enabled persistence; Manual permits only user-managed export/import. Disabled or unconfigured must not probe a provider or retry pending writes. Recognize natural-language equivalents in the user's language. Never add this to first-run onboarding. Use official connected providers, not the public release MCP. User must connect both accounts and grant necessary scoped access; verify capability, do not request tokens or broaden access. Manual mode is supported with user-assisted export/import and verification, not automatic transfer.
 
 ## 1. Choose the operation and verify roots
 
