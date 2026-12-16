@@ -83,3 +83,15 @@ Deferred at owner's request: master page and user-guide cleanup, expansion of th
 ## Step 11 — MCP platform source candidate
 
 See [shared platform and integration](../../docs/MCP-PLATFORM.md). The owner selected one repository for all three products. The first gateway candidate uses the shared library and delegates ORAX release checks to the existing public update service. Only public categorical tools are exposed. Protected authentication interfaces are fail-closed; actual identity provider and private operations are not implemented. Deployment, dependency build and host acceptance remain pending. No changes to existing update Worker or release catalog. Guide expansion remains deferred.
+
+## Step 11 validation — 2026-12-16
+
+| Check | Verified result |
+| --- | --- |
+| Core | 18 passed |
+| Shared gateway and adapters | 12 passed |
+| ORAX tool schemas and routes | 5 passed |
+| Dependency installation | 203 packages installed |
+| Wrangler dry-run | 1685.79 KiB / gzip 311.54 KiB; no bindings |
+
+Tested commit: `614f96009540a1a6459bd987668536739e309e42`. [CI run](https://github.com/Zhivixa/ChatGPT/actions/runs/49865933986) succeeded. No deployment. Local Worker transport smoke and dependency lock capture were added afterwards; check their separate run before claiming acceptance. Actual OAuth, private operations and host connection remain unverified. No change to existing public update Worker, release catalog or packages.
