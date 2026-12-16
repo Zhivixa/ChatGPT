@@ -113,3 +113,17 @@ Locked dependency validation [run 49875666428](https://github.com/Zhivixa/ChatGP
 | Source connection | `mcp.json` uses verified endpoint, no authentication for public tools |
 
 [Hosted test run](https://github.com/Zhivixa/ChatGPT/actions/runs/49878713345) succeeded. Existing update service source/deployment and release catalog unchanged. Test branch only; no main merge, host installation, private operations, storage writes, migration or retirement. Live positive ORAX update bridge cannot be confirmed until an approved release exists. Next: validate distribution package and verify host connection, identity and skill behavior; establish protected access only where required.
+
+## Step 13 — private candidate package and host save — 2026-12-16
+
+| Gate | Verified result |
+| --- | --- |
+| Package version | 0.4.0, monotonic update of the existing 0.3.1 private pilot |
+| Source revision | `03a9aeb55ed99a1f692e2aebfbfbcfbb796b7acb` |
+| ZIP validation | 35 files, 7 skills, 100 local references; source-only migration and tests excluded |
+| SHA-256 | `cad702f0449bc4db301d9c668e40285b49c596a92f997fba5143d07db4124523` |
+| Package save | Same-identity private update succeeded; previous release retained |
+| Read-back | All seven skill files matched source; portable and generated legacy MCP configuration verified |
+| Host activation | Pending: existing conversation still exposes prior skill snapshot; new session required for actual tool/skill acceptance |
+
+[Package validation run](https://github.com/Zhivixa/ChatGPT/actions/runs/49879941304). No public catalog entry, production merge, predecessor plugin retirement or personal storage migration. Private account identifiers are intentionally excluded. Next: verify current version in a fresh host session, test the three MCP tools and six module routes, test optional setup with synthetic data and authorized native connectors, and keep explicit save consent and migration gates intact.
