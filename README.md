@@ -23,6 +23,8 @@ When a document serves both audiences, maintain one copy in the location that ow
 
 Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Versions above describe the source inventory, not verified public publication status. Each plugin has its own changelog.
 
+- [`plugins/orax/`](plugins/orax/) — ORAX 0.4.0 private acceptance candidate; seven skills and public MCP gateway. Not a catalog release.
+
 ## Shared services
 
 - [Zhivixa Plugin Services](services/plugin-mcp/) — the standard shared update-management core for all current and future plugins, hosted on Cloudflare Workers. Service v1.0.2 passed live catalog, version comparison and release notes tests. Optional at runtime, with public GitHub fallback.
@@ -49,3 +51,9 @@ Keep personal information, private configuration, and organization-specific cont
 ## Shared MCP platform
 
 [Architecture and new-plugin integration](docs/MCP-PLATFORM.md) — reusable gateway library, existing shared update service, and independent plugin gateways in this repository.
+
+## ORAX clean-install acceptance
+
+Use [ORAX private package validation](https://github.com/Zhivixa/ChatGPT/actions/workflows/orax-private-package.yml) on `main`. Select a successful main run and download its `orax-private-candidate` artifact. Extract the inner ZIP and SHA-256 sidecar. Verify the ZIP checksum and install the ZIP through the supported private plugin creation flow. Do not upload the outer artifact wrapper or the entire repository.
+
+Preserve the old package and user-owned context before removing a test installation. Prefer uninstalling or disabling legacy plugins for isolation rather than deleting their release history. Do not delete personal storage, configuration, connectors or scheduled tasks as part of a clean plugin test. Test host skill activation and actual MCP tool discovery in a fresh chat. If access fails, record the exact missing tool or error; do not infer that reinstalling fixes it. No public release, automatic update, migration or retirement is implied by merging this source.
