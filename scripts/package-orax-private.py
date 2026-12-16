@@ -12,7 +12,7 @@ assert len(paths)==len(files)
 m=json.loads(paths["plugin.json"].read_text())
 legacy=json.loads(paths[".codex-plugin/plugin.json"].read_text())
 mcp=json.loads(paths["mcp.json"].read_text())
-assert m["name"]=="orax" and m["version"]=="0.4.0"
+assert m["name"]=="orax" and re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)",m["version"])
 assert m["$schema"]=="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 for k in ("name","version","description","author"):
     assert m[k]==legacy[k]
@@ -48,7 +48,7 @@ for name,p in paths.items():
         if resolved not in paths:
             raise ValueError(f"Missing packaged reference: {name} -> {target}")
         links+=1
-zip_path=out/"orax-0.4.0-private.zip"
+zip_path=out/f'{m["name"]}-{m["version"]}.zip'
 with zipfile.ZipFile(zip_path,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
     for name,p in sorted(paths.items()):
         info=zipfile.ZipInfo(name,(2026,1,1,0,0,0))
