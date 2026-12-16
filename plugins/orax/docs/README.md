@@ -4,19 +4,19 @@
 
 Speak naturally to ORAX in your preferred language. No special prompt syntax is required. Use the following short guides independently, or follow them in order. Examples are equivalent in English, Spanish and Persian; choose just one language.
 
-> Development candidate: Unified Continuity and setup guidance exist in source; live acceptance is pending. Specialist modules and the registered Workspace adapter are planned or in migration. Their examples describe intended usage, not a claim that they can execute today. Check actual module availability, tool access, permissions and approval requirements.
+> Development candidate: Unified Continuity and setup guidance exist in source; live acceptance is pending. Specialist module guidance and the registered Workspace adapter are present in source; live activation and execution are not certified. Their examples describe intended usage, not a claim that they can execute today. Check actual module availability, tool access, permissions and approval requirements.
 
 ## Choose what you want to do
 
 | Guide | What you can ask about | Development status |
 | :--- | :--- | :--- |
 | [Everyday ORAX & Unified Continuity](continuity.md) | Continue chats and projects, setup, private storage, decisions, checkpoints, handoff | Core guidance implemented; live acceptance pending |
-| [Software Development](software-development.md) | Code, architecture, review, testing, security, releases | Planned module |
-| [Project Management](project-management.md) | Scope, tasks, dependencies, milestones, risks, progress | Planned module |
-| [All-in-One Workspace](all-in-one-workspace.md) | [User Guide](all-in-one-workspace.md#user-guide) and [Administrator Guide](all-in-one-workspace.md#administrator-guide) | Organization adapter pending |
-| [Infrastructure & IT](infrastructure-it.md) | Servers, networking, configuration, operations | Planned module |
-| [Research & Analysis](research-analysis.md) | Research questions, sources, comparisons, findings | Planned module |
-| [Documentation](documentation.md) | Guides, architecture records, revisions, handoff documents | Planned module |
+| [Software Development](software-development.md) | Code, architecture, review, testing, security, releases | Guidance implemented; live acceptance pending |
+| [Project Management](project-management.md) | Scope, tasks, dependencies, milestones, risks, progress | Guidance implemented; live acceptance pending |
+| [All-in-One Workspace](all-in-one-workspace.md) | [User Guide](all-in-one-workspace.md#user-guide) and [Administrator Guide](all-in-one-workspace.md#administrator-guide) | Adapter source implemented; live acceptance pending |
+| [Infrastructure & IT](infrastructure-it.md) | Servers, networking, configuration, operations | Guidance implemented; live acceptance pending |
+| [Research & Analysis](research-analysis.md) | Research questions, sources, comparisons, findings | Guidance implemented; live acceptance pending |
+| [Documentation](documentation.md) | Guides, architecture records, revisions, handoff documents | Guidance implemented; live acceptance pending |
 
 ## Before you start
 
