@@ -57,7 +57,7 @@ For example, continue with:
 
 ### User Guides & Examples
 
-Explore the [complete User Guide](docs/README.md). The following guides provide conversational examples in English, Spanish and Persian.
+The following guides provide conversational examples in English, Spanish and Persian.
 
 | Guide | Examples |
 | --- | --- |
@@ -69,4 +69,3 @@ Explore the [complete User Guide](docs/README.md). The following guides provide 
 | [Research & Analysis](docs/research-analysis.md) | Research, evidence and comparisons |
 | [Documentation](docs/documentation.md) | Technical and business documentation |
 
-[Conversational Example Standard](docs/conversational-example-standard.md)
