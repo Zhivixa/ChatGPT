@@ -31,7 +31,7 @@ jobs:
         run: node --test plugins/orax/core/*.test.mjs shared/mcp-gateway/test/*.test.mjs
       - name: Install candidate dependencies
         working-directory: services/orax-mcp
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: ORAX tool tests
         working-directory: services/orax-mcp
         run: npm test
@@ -47,18 +47,3 @@ jobs:
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat /tmp/orax-worker.log' EXIT
           node test/worker-smoke.mjs
-      - name: Export public dependency lock for review
-        working-directory: services/orax-mcp
-        run: |
-          node --input-type=module -e '
-          import fs from "node:fs";
-          const lock=JSON.parse(fs.readFileSync("package-lock.json","utf8"));
-          for(const p of Object.values(lock.packages??{})){
-            if(!p.resolved)continue;
-            const u=new URL(p.resolved);
-            if(u.protocol!=="https:"||u.hostname!=="registry.npmjs.org"||u.username||u.password||u.search||u.hash)throw Error("Unexpected dependency source");
-          }
-          const s=JSON.stringify(lock);
-          for(let i=0;i<s.length;i+=2000)console.log("PUBLIC_LOCK_CHUNK:"+s.slice(i,i+2000));
-          console.log("PUBLIC_LOCK_END:"+s.length);
-          '
