@@ -101,3 +101,15 @@ Local smoke at `9232e9058f2a6901cb67d319c2bcb47dc1bfc410` failed before MCP star
 Replacement CI run [49866569982](https://github.com/Zhivixa/ChatGPT/actions/runs/49866569982) passed all stages at `0f860598fff36577b15fe58246cb4135fe69ab52`: 35 unique unit tests, Wrangler 4.174.0 dry-run, local Worker health, MCP tool discovery, capabilities, route and invalid-scope rejection. No remote update-service call or hosted deployment was tested. Public dependency lock captured from that run (117587 compact JSON characters, lockfile v3, 305 package entries, all resolved registry URLs HTTPS with integrity), committed at `2255d14d887ac9e373d4418bdf7ba386680d51f6`. CI changed to npm ci at `5bce660eff0d18dced938e1056863e9e5d936af9`; verify locked validation before test deployment. Production main remains unchanged.
 
 Locked dependency validation [run 49875666428](https://github.com/Zhivixa/ChatGPT/actions/runs/49875666428) succeeded at `5bce660eff0d18dced938e1056863e9e5d936af9`. The public gateway candidate is ready for owner-approved hosted testing; Cloudflare account access, actual deployed hostname, live update bridge, plugin connection and private security gates remain pending. No production merge or release.
+
+## Step 12 — hosted public gateway acceptance — 2026-12-16
+
+| Gate | Verified result |
+| --- | --- |
+| Cloudflare Workers Builds | Success, pinned source `48440a08b00a9bec591f77ffeef9f542b05244a4` |
+| HTTPS / MCP endpoint | `https://orax-mcp.zhivixa.workers.dev/mcp` |
+| Public MCP | 3 read-only tools, 6 modules, 12 scope/persistence plans, 6 module routes, negative tests passed |
+| Shared release service | Live catalog, equal/newer check and notes passed; ORAX unknown before publication |
+| Source connection | `mcp.json` uses verified endpoint, no authentication for public tools |
+
+[Hosted test run](https://github.com/Zhivixa/ChatGPT/actions/runs/49878713345) succeeded. Existing update service source/deployment and release catalog unchanged. Test branch only; no main merge, host installation, private operations, storage writes, migration or retirement. Live positive ORAX update bridge cannot be confirmed until an approved release exists. Next: validate distribution package and verify host connection, identity and skill behavior; establish protected access only where required.
