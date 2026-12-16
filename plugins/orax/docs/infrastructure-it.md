@@ -2,7 +2,7 @@
 
 [← ORAX User Guide](README.md)
 
-**Status:** Planned module. Infrastructure changes require verified environment, access, impact, approval and rollback arrangements. No live administration or deployment is implied.
+**Status:** Module guidance implemented in source; live activation and execution acceptance pending. Infrastructure changes require verified environment, access, impact, approval and rollback arrangements. No live administration or deployment is implied.
 
 | English | Español | <span lang="fa" dir="rtl">فارسی</span> |
 | :--- | :--- | ---: |
