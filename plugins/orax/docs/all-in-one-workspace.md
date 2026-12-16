@@ -2,7 +2,7 @@
 
 [← ORAX User Guide](README.md)
 
-**Status:** Registered Workspace adapter pending. The existing Workspace product and its approved organization-specific access and installation rules remain authoritative. ORAX must verify the organization, registered project, enabled modules, native permissions and actual tools. The standalone route must not bypass these checks.
+**Status:** Registered Workspace loader implemented in source; live organization-bound acceptance pending. The existing Workspace product and its approved organization-specific access and installation rules remain authoritative. ORAX must verify the organization, registered project, enabled modules, native permissions and actual tools. The standalone route must not bypass these checks.
 
 ## User Guide
 
