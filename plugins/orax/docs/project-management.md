@@ -2,7 +2,7 @@
 
 [← ORAX User Guide](README.md)
 
-**Status:** Planned module. Project management coordinates work; Unified Continuity recovers decisions and checkpoints. The native project tracker remains authoritative.
+**Status:** Module guidance implemented in source; live activation and execution acceptance pending. Project management coordinates work; Unified Continuity recovers decisions and checkpoints. The native project tracker remains authoritative.
 
 | English | Español | <span lang="fa" dir="rtl">فارسی</span> |
 | :--- | :--- | ---: |
