@@ -4,7 +4,7 @@
 
 ## Architecture
 
-AI Collaboration is the common Core. Chat Continuity and Project Continuity are peer capabilities. Shared services govern subject resolution, source authority, identity, privacy, consent, conflict detection, routing and verified outcomes.
+AI Collaboration is the common Core. Unified Context & Continuity combines conversation and project continuity into one default workflow for relevant work. External Personal Context Persistence is optional, recommended for richer durable recovery, portability and personal knowledge; it is never required for authorized project-native work. Shared services govern subject resolution, source authority, identity, privacy, consent, conflict detection, routing and verified outcomes.
 
 Independent, composable domain modules: All-in-One Workspace, Project Management, Software Development, Infrastructure & IT, Research & Analysis, Documentation. Shared skills are defined once and reused. Workspace membership is not required for independent projects; registered Workspace operations retain their existing organization policy and native authorization gates.
 
@@ -12,9 +12,9 @@ MCP is a transport and integration boundary, not the source of truth. Preserve t
 
 ## Source and migration
 
-- AI Collaboration 0.8.2: source commit 8224193b0bbeff16d199925520ea76d7b22493f9 in this repository. Preserve private configured storage, provider-neutral context, two-step onboarding, Default/On-Demand mode, authorized checkpoint and deferred recovery behavior.
+- AI Collaboration 0.8.2: source commit 8224193b0bbeff16d199925520ea76d7b22493f9 in this repository. Preserve private configured storage, provider-neutral context, explicit opt-in storage onboarding, legacy Default/On-Demand preferences, authorized checkpoint and deferred recovery behavior.
 - All-in-One Workspace: source commit b193b65ee34441acf3da68f886052c56dcc6972b in Zhivixa/All-in-One-Workspace. Adopt its organization-bound loader, standalone project continuity, shared engineering skills and stack profiles without bypassing permissions.
 - Existing installed ORAX pilot is not automatically replaced. New source ID orax must be mapped to the intended existing installation or explicitly created as a new identity through a supported host action; avoid duplicate installations.
 - Existing release catalogs, packages, installed identities and Cloudflare deployments remain unchanged.
 
-See [architecture and migration gates](ARCHITECTURE.md). The current branch contains an initial manifest, routing foundation and an active AI Collaboration Core skill with its nine adapted references. It is not a production MCP or a fully verified migration. The development-only migration baseline must not be packaged. See architecture for verified source tests and pending live acceptance. Do not package, publish or deploy until approved checks pass.
+See [architecture and migration gates](ARCHITECTURE.md). The current branch contains an initial manifest, routing foundation and an active Unified Continuity Core skill with its ten references, plus pure routing and persistence planning. It is not a production MCP or a fully verified migration. The development-only migration baseline must not be packaged. See architecture for verified source tests and pending live acceptance. Do not package, publish or deploy until approved checks pass.
