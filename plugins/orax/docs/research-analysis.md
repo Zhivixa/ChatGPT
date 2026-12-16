@@ -2,7 +2,7 @@
 
 [← ORAX User Guide](README.md)
 
-**Status:** Planned module. Research requires available sources and transparent citations; findings, assumptions and uncertainty must remain distinct.
+**Status:** Module guidance implemented in source; live activation and execution acceptance pending. Research requires available sources and transparent citations; findings, assumptions and uncertainty must remain distinct.
 
 | English | Español | <span lang="fa" dir="rtl">فارسی</span> |
 | :--- | :--- | ---: |
