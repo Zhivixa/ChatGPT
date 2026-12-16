@@ -9,7 +9,7 @@ Canonical source: this repository. No separate framework repository or npm publi
 | Shared Gateway Framework | [shared/mcp-gateway](../shared/mcp-gateway/) | Bundled library |
 | Plugin Services | [services/plugin-mcp](../services/plugin-mcp/) | Existing public update Worker |
 | ORAX | [plugins/orax](../plugins/orax/) | Host skills and authorized connectors |
-| ORAX Gateway | [services/orax-mcp](../services/orax-mcp/) | Independent Worker candidate |
+| ORAX Gateway | [services/orax-mcp](../services/orax-mcp/) | Hosted test Worker |
 
 ## New plugin integration
 
@@ -44,4 +44,4 @@ Use the [framework consumer imports](../shared/mcp-gateway/README.md#consumer-im
 
 ## Status
 
-Source candidate, not deployed. ORAX gateway is the first consumer. Shared library remains local to this repository. Authentication provider, private tools, transport build, host acceptance and release packaging are separate gates.
+ORAX gateway is the first consumer; [hosted public acceptance passed](https://github.com/Zhivixa/ChatGPT/actions/runs/49878713345). The shared library remains local to this repository. Plugin installation, private authentication and operations, live connector workflows and release packaging remain separate gates.
