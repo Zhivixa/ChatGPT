@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 465" role="img" aria-labelledby="title desc">
+<title id="title">MCP platform connections</title><desc id="desc">ORAX connects to its own gateway; update-only plugins connect directly to the existing update service. Gateways use the shared library at build time, not a hosted framework. Native host connectors are separate.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#526477"/></marker></defs>
+<rect width="860" height="465" rx="14" fill="#f6f8fb"/>
+<g font-family="Arial,sans-serif" text-anchor="middle"><g fill="#294664"><rect x="50" y="22" width="230" height="62" rx="8"/><rect x="580" y="22" width="230" height="62" rx="8"/></g>
+<g fill="#fff" font-size="17" font-weight="bold"><text x="165" y="49">ORAX</text><text x="695" y="49">Update-only plugins</text></g><g fill="#dce7f2" font-size="13"><text x="165" y="70">Host plugin</text><text x="695" y="70">Host plugins</text></g>
+<g fill="none" stroke="#526477" stroke-width="2" marker-end="url(#arrow)"><path d="M165 84V136"/><path d="M695 84V136"/><path d="M280 171H580"/></g>
+<g fill="#39758a"><rect x="50" y="136" width="230" height="72" rx="8"/><rect x="580" y="136" width="230" height="72" rx="8"/></g>
+<g fill="#fff" font-size="17" font-weight="bold"><text x="165" y="165">ORAX Gateway</text><text x="695" y="165">Plugin Services</text></g><g fill="#e3f0f4" font-size="13"><text x="165" y="186">Independent Worker</text><text x="695" y="186">Existing update Worker</text></g>
+<g fill="#34495e" font-size="13"><text x="430" y="155">Fixed release-only bridge</text><text x="165" y="112">MCP</text><text x="695" y="112">MCP</text></g>
+<rect x="50" y="257" width="230" height="64" rx="8" fill="#e1e8e3" stroke="#48685d"/><text x="165" y="283" fill="#314e44" font-weight="bold" font-size="15">Future operational services</text><text x="165" y="303" fill="#314e44" font-size="13">Optional; not deployed</text>
+<path d="M165 208V257" fill="none" stroke="#526477" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<rect x="315" y="257" width="230" height="64" rx="8" fill="#e1e8e3" stroke="#48685d"/><text x="430" y="283" fill="#314e44" font-weight="bold" font-size="15">Native host connectors</text><text x="430" y="303" fill="#314e44" font-size="13">Separate user authorization</text>
+<path d="M280 53H430V257" fill="none" stroke="#526477" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<rect x="50" y="378" width="760" height="65" rx="8" fill="#48685d"/><text x="430" y="404" fill="#fff" font-size="18" font-weight="bold">Shared MCP Gateway Framework</text><text x="430" y="425" fill="#e1eee6" font-size="14">Build-time library · no network endpoint or dedicated runtime</text>
+</g></svg>
