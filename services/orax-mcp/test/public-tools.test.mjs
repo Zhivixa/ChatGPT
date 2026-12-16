@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {z} from "zod";
+import {makeGateway} from "../src/public-tools.mjs";
+const value=r=>JSON.parse(r.content[0].text);
+test("only three public read-only tools",()=>{const g=makeGateway(z);assert.equal(g.listPublic().length,3);assert.ok(g.listPublic().every(t=>t.readOnly))});
+test("route preserves Workspace gate and no execution",async()=>{const g=makeGateway(z);const r=value(await g.invoke("plan_orax_route",{scope:"registered-workspace",modules:["software-development"]}));assert.equal(r.entrySkills[0],"orax-workspace");assert.equal(r.executionAuthorized,false)});
+test("private data and arbitrary module rejected",async()=>{const g=makeGateway(z);for(const input of [{scope:"conversation",context:"private"},{scope:"conversation",modules:["other"]}])assert.equal((await g.invoke("plan_orax_route",input)).content[0].text,"INVALID_INPUT")});
+test("fixed ORAX update bridge with minimized input",async()=>{let called;const g=makeGateway(z,async args=>{called=args;return {...args,latest_version:"1.0.0",update_available:true,catalog_commit:"a".repeat(40),source_commit:"b".repeat(40),release_notes:[]}});assert.equal(value(await g.invoke("check_orax_updates",{installed_version:"0.1.0"})).update_available,true);assert.deepEqual(called,{plugin_id:"orax",installed_version:"0.1.0"});assert.equal((await g.invoke("check_orax_updates",{plugin_id:"other",installed_version:"0.1.0"})).content[0].text,"INVALID_INPUT")});
+test("update outage is unknown",async()=>assert.equal((await makeGateway(z,async()=>{throw Error("private")}).invoke("check_orax_updates",{installed_version:"0.1.0"})).content[0].text,"UNAVAILABLE"));
