@@ -2,6 +2,10 @@
 
 **Development candidate only.** ORAX is a new independent plugin identity, developed in Zhivixa/ChatGPT. It is intended to supersede AI Collaboration and the standalone All-in-One Workspace AI Assistant only after verified migration and explicit retirement approval. All-in-One Workspace itself remains a separate product.
 
+## User Guide
+
+[Open the ORAX User Guide](docs/README.md) for short conversational examples in English, Spanish and Persian. Each module has its own page; All-in-One Workspace has separate user and administrator sections. The guides label current source status and planned capabilities.
+
 ## Architecture
 
 AI Collaboration is the common Core. Unified Context & Continuity combines conversation and project continuity into one default workflow for relevant work. External Personal Context Persistence is optional, recommended for richer durable recovery, portability and personal knowledge; it is never required for authorized project-native work. Shared services govern subject resolution, source authority, identity, privacy, consent, conflict detection, routing and verified outcomes.
