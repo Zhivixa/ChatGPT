@@ -1,6 +1,6 @@
 # Change Storage / Migrate AI Context
 
-Post-setup workflow only. Recognize natural-language equivalents in the user's language. Never add this to first-run onboarding. Use official connected providers, not the public release MCP. User must connect both accounts and grant necessary scoped access; verify capability, do not request tokens or broaden access. Manual mode is supported with user-assisted export/import and verification, not automatic transfer.
+Post-setup workflow only; require explicitly enabled personal persistence and separate migration authorization. Recognize natural-language equivalents in the user's language. Never add this to first-run onboarding. Use official connected providers, not the public release MCP. User must connect both accounts and grant necessary scoped access; verify capability, do not request tokens or broaden access. Manual mode is supported with user-assisted export/import and verification, not automatic transfer.
 
 ## 1. Choose the operation and verify roots
 
@@ -33,7 +33,7 @@ For Move, only after verified transfer, confirmed cutover, successful destinatio
 
 ## Acceptance scenarios (developer testing or explicit request only)
 
-- Clean first-run: only mode, storage and saved-instructions confirmation including the conditional fallback/recovery clause; no separate optional questions, no test records, no tasks.
+- Clean first-run: default continuity, optional storage choice after explaining benefits, saved-instructions confirmation if needed and conditional fallback/recovery only when enabled; no separate mode question, test records or tasks.
 - Google Docs -> Markdown -> Google Docs: logical paths, decision IDs, complete text and checkpoint references survive; no duplicate on repeat.
 - Switch-only: source retained, no implicit copy, new configuration confirmed.
 - Destination permission/privacy denied, incomplete inventory, format loss, conflicting target, source revision changed, partial write, and pending fallback: stop or reconcile; never silently overwrite or switch.
