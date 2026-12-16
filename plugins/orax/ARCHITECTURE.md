@@ -1,5 +1,9 @@
 # ORAX architecture and migration gates
 
+## Superseding decision — 2026-12-16 (0.5.0)
+
+Owner-approved: ORAX is skills-only in this phase. Remove MCP configuration and all dedicated gateway/framework dependencies from the distributable package. Preserve the seven active skills, Unified Continuity, native connectors and explicit checkpoint consent. Manual update checks read the original GitHub release catalog and pinned source, then use Plugin Creator only after user consent and verified permissions. No automatic polling, notifications or scheduling. Existing Worker deployments, shared services, and historical source/tests remain untouched and are deferred, not prerequisites. Prior Gate E and historical next steps below are superseded. Validate the minimum package and actual Android/Web/Desktop activation first; only then validate functional workflows and consider publication. No release entry, migration or retirement before approval and verified host acceptance. Feasibility First applies across all domains.
+
 Owner-approved direction: one independent ORAX product in this repository, AI Collaboration at its Core, independently extensible domain modules, eventual consolidation after successful verification. Public source contains only generic configuration and synthetic examples.
 
 ## Layers and contracts

@@ -16,7 +16,7 @@ Envelope fields: stable unique checkpoint_id, primary provider/root identity (no
  
 ## On-use recovery
 On next relevant invocation with permission and verified fallback, discover pending records and check primary access once. If still unavailable, continue work and avoid retry loops. If permission revoked, target changed, or auth expired, do not move records or bypass permission; ask for intervention only when required. For each eligible pending envelope:
-1. Revalidate original private root identity, authorized scope and subject. Skip unrelated records and never send private data to update MCP.
+1. Revalidate original private root identity, authorized scope and subject. Skip unrelated records and never send private data to the public release source.
 2. Read current authoritative context and target checkpoint. If same checkpoint ID/path and identical content already exists, do not duplicate. If same ID/path differs, mark conflict and preserve both; do not overwrite.
 3. If base revision changed, reconcile approved decisions and current state without erasing concurrent changes. If contradictory or base unknown and safe merge cannot be established, retain pending and request review only for the actual conflict.
 4. Write missing authorized checkpoint using stable ID/path; verify it. Update current context using provider-supported revision guard, or stop when safe update cannot be verified. If partial failure, retain pending with verified progress and retry idempotently.

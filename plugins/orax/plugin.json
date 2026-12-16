@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "orax",
-  "version": "0.4.0",
-  "description": "Private test candidate: modular AI collaboration, unified continuity and independent domain skills.",
+  "version": "0.5.0",
+  "description": "Private skills-only candidate: modular AI collaboration, unified continuity and independent domain skills.",
   "author": {
     "name": "Zhivixa"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "ORAX",
         "shortDescription": "Modular AI collaboration",
-        "longDescription": "Recover authorized context, continue projects, and select relevant independent domain capabilities. Development candidate with public read-only MCP tools; private operations and migration are not yet available.",
+        "longDescription": "Recover authorized context, continue projects, and select independent domain skills with native tools and manual source-based updates.",
         "developerName": "Zhivixa",
         "category": "Productivity",
         "capabilities": [
