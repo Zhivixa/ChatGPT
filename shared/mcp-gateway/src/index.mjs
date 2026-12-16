@@ -9,7 +9,7 @@ export function createGateway({tools, authenticate, authorize} = {}) {
   if (!Array.isArray(tools)) throw new TypeError("Invalid tool registry");
   const registry = new Map();
   for (const t of tools) {
-    if (!NAME.test(t.name) || registry.has(t.name) ||
+    if (!t || typeof t.name !== "string" || !NAME.test(t.name) || registry.has(t.name) ||
       !["public","protected"].includes(t.access) ||
       typeof t.description !== "string" || !t.description.trim() ||
       typeof t.input?.parse !== "function" || typeof t.output?.parse !== "function" ||
