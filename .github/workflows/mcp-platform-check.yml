@@ -38,3 +38,27 @@ jobs:
       - name: Build Worker without deployment
         working-directory: services/orax-mcp
         run: npm run check
+      - name: Local Worker transport smoke
+        working-directory: services/orax-mcp
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npm run dev -- --local --ip 127.0.0.1 --port 8787 > /tmp/orax-worker.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/orax-worker.log' EXIT
+          node test/worker-smoke.mjs
+      - name: Export public dependency lock for review
+        working-directory: services/orax-mcp
+        run: |
+          node --input-type=module -e '
+          import fs from "node:fs";
+          const lock=JSON.parse(fs.readFileSync("package-lock.json","utf8"));
+          for(const p of Object.values(lock.packages??{})){
+            if(!p.resolved)continue;
+            const u=new URL(p.resolved);
+            if(u.protocol!=="https:"||u.hostname!=="registry.npmjs.org"||u.username||u.password||u.search||u.hash)throw Error("Unexpected dependency source");
+          }
+          const s=JSON.stringify(lock);
+          for(let i=0;i<s.length;i+=2000)console.log("PUBLIC_LOCK_CHUNK:"+s.slice(i,i+2000));
+          console.log("PUBLIC_LOCK_END:"+s.length);
+          '
