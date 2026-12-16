@@ -95,3 +95,5 @@ See [shared platform and integration](../../docs/MCP-PLATFORM.md). The owner sel
 | Wrangler dry-run | 1685.79 KiB / gzip 311.54 KiB; no bindings |
 
 Tested commit: `614f96009540a1a6459bd987668536739e309e42`. [CI run](https://github.com/Zhivixa/ChatGPT/actions/runs/49865933986) succeeded. No deployment. Local Worker transport smoke and dependency lock capture were added afterwards; check their separate run before claiming acceptance. Actual OAuth, private operations and host connection remain unverified. No change to existing public update Worker, release catalog or packages.
+
+Local smoke at `9232e9058f2a6901cb67d319c2bcb47dc1bfc410` failed before MCP startup: Wrangler 4.105.0 workerd supported through 2026-07-02, older than configured 2026-10-27. [Failed smoke evidence](https://github.com/Zhivixa/ChatGPT/actions/runs/49866267640). ORAX-only Wrangler pin updated to 4.174.0 at `0f860598fff36577b15fe58246cb4135fe69ab52`. [Replacement validation run](https://github.com/Zhivixa/ChatGPT/actions/runs/49866569982). Verify that run and the reviewed lockfile before deployment; do not change the existing update service.
