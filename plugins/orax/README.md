@@ -4,6 +4,10 @@
 
 ORAX is a skills-only ChatGPT plugin that helps you organize ongoing conversations, recover previous decisions and continue projects. Its seven skills share one continuity workflow, with optional private storage for approved summaries and checkpoints.
 
+**Orchestrate. Remember. Act. eXtend.** ORAX is a concise, voice-friendly name: each letter expresses a guiding principle, not a historical etymology.
+
+![ORAX philosophy — Orchestrate, Remember, Act, eXtend](docs/assets/orax-philosophy.svg)
+
 ![ORAX overview — user, ChatGPT, seven skills and private context storage](docs/assets/orax-overview.svg)
 
 ## Recommended Requirements
