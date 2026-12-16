@@ -1,5 +1,7 @@
 # Access modes and manual continuity
 
+Default continuity works from available context without connected personal storage. Disabled or Unconfigured personal persistence never permits personal-store discovery, reads, writes or fallback. Manual export is user-managed. Authorized project-native sources remain independent. Connected access is only for Enabled persistence and verified permissions.
+
 AI Collaboration is designed for ordinary text chat. No special paid service, plugin extension, custom server, or developer-owned account is required by the workflow itself. Actual installation, usage limits, storage connections and permitted actions depend on the user's ChatGPT account and device. Do not guarantee Free-plan support or tell users to upgrade without verifying the specific missing capability.
 
 | Mode | Requirement | What works |
