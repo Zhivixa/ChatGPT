@@ -1,0 +1,13 @@
+{
+  "name": "@zhivixa/mcp-gateway",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
