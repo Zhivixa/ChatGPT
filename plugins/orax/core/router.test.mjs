@@ -12,3 +12,21 @@ test("enabled persistence only plans access and needs verification and save cons
 test("disabled personal storage does not block project-native planning or remove Workspace gate",()=>{for(const scope of ["standalone-project","registered-workspace"]){const p=planRoute({scope,persistence:"disabled"});assert.equal(p.authority,"verified-project-native");assert.equal(p.projectNativeEligible,true);assert.equal(p.requiresWorkspacePolicy,scope==="registered-workspace");assert.equal(p.persistence.personalWriteEligible,false);}});
 test("unknown persistence preference fails closed",()=>assert.throws(()=>planRoute({scope:"conversation",persistence:"yes"})));
 test("manual export is only user-managed",()=>{const p=planRoute({scope:"conversation",persistence:"manual"});assert.equal(p.persistence.manualExportEligible,true);assert.equal(p.persistence.personalWriteEligible,false);});
+
+test("every module resolves a unique bundled entry", async () => {
+  const {moduleEntries, moduleCatalog} = await import("./registry.mjs");
+  assert.equal(new Set(Object.values(moduleEntries)).size, moduleCatalog.length);
+  for (const module of moduleCatalog.filter(m=>m!=="all-in-one-workspace")) {
+    const p=planRoute({scope:"standalone-project",modules:[module]});
+    assert.deepEqual(p.entrySkills,[moduleEntries[module]]);
+    assert.equal(p.guidanceAuthority,"bundled-domain-guidance");
+    assert.equal(p.executionAuthorized,false);
+  }
+});
+test("registered routes always put organization loader first even when listed later",()=>{
+  const p=planRoute({scope:"registered-workspace",modules:["software-development","all-in-one-workspace","project-management"]});
+  assert.deepEqual(p.modules,["all-in-one-workspace","software-development","project-management"]);
+  assert.equal(p.entrySkills[0],"orax-workspace");
+  assert.equal(p.guidanceAuthority,"organization-approved-snapshot");
+  assert.equal(p.executionAuthorized,false);
+});
