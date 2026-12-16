@@ -17,4 +17,4 @@ MCP is a transport and integration boundary, not the source of truth. Preserve t
 - Existing installed ORAX pilot is not automatically replaced. New source ID orax must be mapped to the intended existing installation or explicitly created as a new identity through a supported host action; avoid duplicate installations.
 - Existing release catalogs, packages, installed identities and Cloudflare deployments remain unchanged.
 
-See [architecture and migration gates](ARCHITECTURE.md). The current branch contains an initial manifest, routing foundation and source inventory, not a production MCP or complete migration. Do not package, publish or deploy until approved checks pass.
+See [architecture and migration gates](ARCHITECTURE.md). The current branch contains an initial manifest, routing foundation and an active AI Collaboration Core skill with its nine adapted references. It is not a production MCP or a fully verified migration. The development-only migration baseline must not be packaged. See architecture for verified source tests and pending live acceptance. Do not package, publish or deploy until approved checks pass.
