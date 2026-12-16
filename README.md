@@ -45,3 +45,7 @@ Requires a ChatGPT account with plugin creation available. The GitHub source rel
 Never commit credentials, API keys, access tokens, or other secrets.
 
 Keep personal information, private configuration, and organization-specific content outside this source repository.
+
+## Shared MCP platform
+
+[Architecture and new-plugin integration](docs/MCP-PLATFORM.md) — reusable gateway library, existing shared update service, and independent plugin gateways in this repository.
