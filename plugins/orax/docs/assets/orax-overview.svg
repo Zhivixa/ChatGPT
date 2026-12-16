@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">ORAX — collaboration inside ChatGPT</title>
+  <desc id="desc">A person uses ChatGPT, where ORAX guides the AI model through its core and six domain skills. Authorized native connectors can retrieve and save approved context in optional user-owned private storage.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1425"/><stop offset="1" stop-color="#17253a"/></linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#214ac4"/><stop offset="1" stop-color="#5840a6"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#9fb1cb"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#f1f5f9}
+      .title{font-size:29px;font-weight:700}.h{font-size:21px;font-weight:700}.sub{font-size:16px;font-weight:700}
+      .body{font-size:14px;fill:#cbd5e1}.note{font-size:12px;fill:#9fb1cb}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.4px;fill:#a5b4fc}
+      .card{fill:#1b2a41;stroke:#405471;stroke-width:1.1}.line{fill:none;stroke:#9fb1cb;stroke-width:2;marker-start:url(#arrow);marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="650" rx="24" fill="url(#bg)"/>
+  <text x="36" y="48" class="title">ORAX</text>
+  <text x="36" y="75" class="body">One collaboration workflow. Seven skills. Your context, your control.</text>
+  <!-- User -->
+  <rect x="28" y="218" width="192" height="174" rx="18" class="card"/>
+  <circle cx="124" cy="251" r="13" fill="none" stroke="#a5b4fc" stroke-width="2.5"/>
+  <path d="M101 283q0-18 23-18t23 18" fill="none" stroke="#a5b4fc" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="124" y="311" text-anchor="middle" class="h">You</text>
+  <text x="124" y="337" text-anchor="middle" class="body">Conversations</text>
+  <text x="124" y="357" text-anchor="middle" class="body">Projects · Decisions</text>
+  <text x="124" y="379" text-anchor="middle" class="note">Review &amp; approve</text>
+  <path d="M226 305H258" class="line"/>
+  <!-- ChatGPT host -->
+  <rect x="266" y="103" width="566" height="483" rx="22" fill="#122036" stroke="#627795" stroke-width="1.6"/>
+  <text x="290" y="136" class="eyebrow">CHATGPT</text>
+  <rect x="290" y="152" width="518" height="55" rx="12" class="card"/>
+  <text x="549" y="175" text-anchor="middle" class="sub">AI model &amp; conversation</text>
+  <text x="549" y="194" text-anchor="middle" class="note">Reasoning · responses · available host context</text>
+  <path d="M549 212V229" class="line"/>
+  <!-- Plugin inside host -->
+  <rect x="290" y="235" width="518" height="274" rx="18" fill="#182a4d" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="310" y="262" class="eyebrow">ORAX · SKILLS-ONLY PLUGIN</text>
+  <rect x="308" y="275" width="482" height="63" rx="12" fill="url(#core)"/>
+  <text x="549" y="300" text-anchor="middle" class="sub">Core — Unified Continuity</text>
+  <text x="549" y="322" text-anchor="middle" class="body" style="fill:#e5e7ff">Subjects · decisions · recovery · approved checkpoints</text>
+  <g class="body" text-anchor="middle">
+    <rect x="308" y="350" width="235" height="42" rx="9" class="card"/><text x="425.5" y="376">Software Development</text>
+    <rect x="555" y="350" width="235" height="42" rx="9" class="card"/><text x="672.5" y="376">Project Management</text>
+    <rect x="308" y="400" width="235" height="42" rx="9" class="card"/><text x="425.5" y="426">All-in-One Workspace</text>
+    <rect x="555" y="400" width="235" height="42" rx="9" class="card"/><text x="672.5" y="426">Infrastructure &amp; IT</text>
+    <rect x="308" y="450" width="235" height="42" rx="9" class="card"/><text x="425.5" y="476">Research &amp; Analysis</text>
+    <rect x="555" y="450" width="235" height="42" rx="9" class="card"/><text x="672.5" y="476">Documentation</text>
+  </g>
+  <path d="M549 514V530" class="line"/>
+  <rect x="290" y="535" width="518" height="34" rx="10" class="card"/>
+  <text x="549" y="556" text-anchor="middle" class="body">Available tools &amp; authorized native connectors</text>
+  <!-- Storage -->
+  <rect x="866" y="208" width="226" height="294" rx="18" class="card"/>
+  <text x="979" y="235" text-anchor="middle" class="eyebrow">OPTIONAL</text>
+  <g fill="none" stroke="#6ee7b7" stroke-width="2">
+    <ellipse cx="979" cy="265" rx="25" ry="9"/><path d="M954 265v29c0 12 50 12 50 0v-29 M954 279c0 12 50 12 50 0"/>
+  </g>
+  <text x="979" y="328" text-anchor="middle" class="sub">Private context</text>
+  <text x="979" y="348" text-anchor="middle" class="sub">storage</text>
+  <text x="979" y="376" text-anchor="middle" class="body">GitHub · Google Drive</text>
+  <text x="979" y="396" text-anchor="middle" class="body">Other supported providers</text>
+  <path d="M890 412H1068" stroke="#405471"/>
+  <text x="979" y="435" text-anchor="middle" class="body">Subject summaries</text>
+  <text x="979" y="455" text-anchor="middle" class="body">Decisions · checkpoints</text>
+  <text x="979" y="482" text-anchor="middle" class="note">User-owned and restricted</text>
+  <path d="M814 552H979V508" class="line"/>
+  <text x="903" y="575" text-anchor="middle" class="note">Authorized access</text>
+  <text x="560" y="623" text-anchor="middle" class="body">Start a chat → recover or start a subject → continue naturally → save only with approval</text>
+</svg>

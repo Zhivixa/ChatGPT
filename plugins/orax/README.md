@@ -1,28 +1,68 @@
-# ORAX — Modular AI Collaboration Assistant
+# ORAX
 
-**Development candidate only.** ORAX is a new independent plugin identity, developed in Zhivixa/ChatGPT. It is intended to supersede AI Collaboration and the standalone All-in-One Workspace AI Assistant only after verified migration and explicit retirement approval. All-in-One Workspace itself remains a separate product.
+## Overview
 
-## User Guide
+ORAX is a skills-only ChatGPT plugin that helps you organize ongoing conversations, recover previous decisions and continue projects. Its seven skills share one continuity workflow, with optional private storage for approved summaries and checkpoints.
 
-[Open the ORAX User Guide](docs/README.md) for short conversational examples in English, Spanish and Persian. Each module has its own page; All-in-One Workspace has separate user and administrator sections. The guides label current source status and planned capabilities.
+![ORAX overview — user, ChatGPT, seven skills and private context storage](docs/assets/orax-overview.svg)
 
-- **Invoke ORAX once per chat, not in every message.** In a new chat, select or mention `@ORAX` in your first message. Then continue naturally without repeating `@ORAX` on each follow-up; ORAX's collaboration workflow remains the default for relevant work in that conversation when ChatGPT keeps the plugin available. If the host does not retain plugin availability, select ORAX again.
+## Recommended Requirements
 
-  **Example:** Start a new chat with `@ORAX Help me plan my project.` Then simply write `What should we do first?` and later `Save a checkpoint for this project.` You do not need to repeat the plugin name for each follow-up. In another new chat, select or mention ORAX again if needed.
+ORAX works without external storage. To retain context across chats and get the most from ORAX, we recommend preparing the following before installation:
 
-## Architecture
+1. **GitHub account:** [Create a free GitHub account](https://github.com/signup) if you do not already have one.
+2. **GitHub connection in ChatGPT:** Find and install the GitHub plugin from ChatGPT's plugin directory, connect your GitHub account and authorize access to your intended context repository.
+3. **Private context repository:** [Create a repository on GitHub](https://github.com/new), preferably named `AI-Context`. Set its visibility to **Private** and keep it under your personal account, with no additional collaborators or shared access. Initialize it with a README and keep the default branch (normally `main`).
+4. **Repository access:** Verify that ChatGPT can access this specific repository through the GitHub connection. Use the repository URL during ORAX setup.
 
-AI Collaboration is the common Core. Unified Context & Continuity combines conversation and project continuity into one default workflow for relevant work. External Personal Context Persistence is optional, recommended for richer durable recovery, portability and personal knowledge; it is never required for authorized project-native work. Shared services govern subject resolution, source authority, identity, privacy, consent, conflict detection, routing and verified outcomes.
+Your context repository stores approved conversation summaries, decisions, progress and checkpoints so you can resume later. ORAX does not automatically archive complete chat transcripts. Nothing is saved without your explicit authorization.
 
-Independent, composable domain modules: All-in-One Workspace, Project Management, Software Development, Infrastructure & IT, Research & Analysis, Documentation. Shared skills are defined once and reused. Workspace membership is not required for independent projects; registered Workspace operations retain their existing organization policy and native authorization gates.
+GitHub is recommended, not mandatory. Google Drive and other supported private storage options are also available; you can skip external storage altogether.
 
-ORAX 0.5.0 is a skills-only candidate. Native host tools and manual fallbacks remain available; no dedicated MCP, Cloudflare Worker, gateway or runtime framework is required. Manual updates use the original publisher GitHub catalog and pinned source, with explicit user consent and Plugin Creator access. No background activity, host-wide activation or execution is guaranteed.
+## Installation, Setup & Configuration
 
-## Source and migration
+**Install ORAX.** Copy this request into ChatGPT (select Plugin Creator if required):
 
-- AI Collaboration 0.8.2: source commit 8224193b0bbeff16d199925520ea76d7b22493f9 in this repository. Preserve private configured storage, provider-neutral context, explicit opt-in storage onboarding, legacy Default/On-Demand preferences, authorized checkpoint and deferred recovery behavior.
-- All-in-One Workspace: source commit b193b65ee34441acf3da68f886052c56dcc6972b in Zhivixa/All-in-One-Workspace. Adopt its organization-bound loader, standalone project continuity, shared engineering skills and stack profiles without bypassing permissions.
-- The 0.5.0 private acceptance candidate targets the existing ORAX pilot identity; preserve previous releases and avoid duplicate installations.
-- Existing public release catalogs, packages, predecessor identities and deployed shared services remain unchanged; ORAX gateway and framework development are deferred.
+> Download the ORAX plugin from https://github.com/Zhivixa/ChatGPT/tree/main/plugins/orax and validate its skills-only package. Create and install it as my private ChatGPT plugin. If ORAX is already installed, keep the existing identity and ask before updating it. Do not create a duplicate.
 
-See [architecture and migration gates](https://github.com/Zhivixa/ChatGPT/blob/main/plugins/orax/ARCHITECTURE.md). All seven skills and references remain active; actual cross-platform installation and functional acceptance must precede release. Historical framework code, gateway and migration baseline are not packaged.
+Open the returned plugin page and complete installation if prompted. Plugin Creator and installation availability depend on your account and device. A validated package can also be obtained from the [ORAX package validation workflow](https://github.com/Zhivixa/ChatGPT/actions/workflows/orax-private-package.yml).
+
+**Set up ORAX.** Open ORAX and send:
+
+> @ORAX Setup
+
+Read each setup step carefully. Choose whether to enable external context storage. If enabled, select your provider and verify your private repository or folder. Copy the generated configuration into ChatGPT's Custom Instructions if prompted, replacing only the previous ORAX-related configuration, then confirm that you saved it.
+
+## How to Use ORAX
+
+Open a new chat, select ORAX and start with a subject:
+
+> @ORAX Use ORAX for this conversation. My subject is Garden Planning. If this subject already exists, recover its latest context and continue from where we left off. Otherwise, start a new subject.
+
+- **Invoke ORAX once per chat.** You do not need to repeat `@ORAX` in every follow-up while ChatGPT keeps the plugin available in that conversation. Continue naturally; if availability is lost, select ORAX again.
+- **Continue an existing subject or start a new one.** ORAX uses available context and authorized sources. A new subject does not automatically create storage records.
+- **Save when you choose.** Explicitly request a checkpoint to preserve progress for a future chat.
+
+For example, continue with:
+
+> What did we decide last time?
+
+> What should we do next?
+
+> Save a checkpoint for this subject.
+
+### User Guides & Examples
+
+Explore the [complete User Guide](docs/README.md). The following guides provide conversational examples in English, Spanish and Persian.
+
+| Guide | Examples |
+| --- | --- |
+| [Unified Continuity](docs/continuity.md) | Everyday conversations, existing subjects, context recovery and checkpoints |
+| [Software Development](docs/software-development.md) | Development, architecture, testing and releases |
+| [Project Management](docs/project-management.md) | Tasks, planning, milestones, priorities and progress |
+| [All-in-One Workspace](docs/all-in-one-workspace.md) | [User Guide](docs/all-in-one-workspace.md#user-guide) · [Administrator Guide](docs/all-in-one-workspace.md#administrator-guide) |
+| [Infrastructure & IT](docs/infrastructure-it.md) | Servers, networking, infrastructure and IT operations |
+| [Research & Analysis](docs/research-analysis.md) | Research, evidence and comparisons |
+| [Documentation](docs/documentation.md) | Technical and business documentation |
+
+[Conversational Example Standard](docs/conversational-example-standard.md)
