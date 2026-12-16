@@ -1,0 +1,49 @@
+name: MCP platform validation
+on:
+  push:
+    branches: [main, feature/orax-unified-mcp-core]
+    paths:
+      - 'shared/mcp-gateway/**'
+      - 'services/orax-mcp/**'
+      - 'plugins/orax/core/**'
+      - '.github/workflows/mcp-platform-check.yml'
+  pull_request:
+    paths:
+      - 'shared/mcp-gateway/**'
+      - 'services/orax-mcp/**'
+      - 'plugins/orax/core/**'
+      - '.github/workflows/mcp-platform-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Core and shared framework tests
+        run: node --test plugins/orax/core/*.test.mjs shared/mcp-gateway/test/*.test.mjs
+      - name: Install candidate dependencies
+        working-directory: services/orax-mcp
+        run: npm ci --no-audit --no-fund
+      - name: ORAX tool tests
+        working-directory: services/orax-mcp
+        run: npm test
+      - name: Build Worker without deployment
+        working-directory: services/orax-mcp
+        run: npm run check
+      - name: Local Worker transport smoke
+        working-directory: services/orax-mcp
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npm run dev -- --local --ip 127.0.0.1 --port 8787 > /tmp/orax-worker.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/orax-worker.log' EXIT
+          node test/worker-smoke.mjs

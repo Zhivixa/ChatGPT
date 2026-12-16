@@ -1,0 +1,122 @@
+name: ORAX hosted MCP acceptance
+on:
+  push:
+    branches: [feature/orax-unified-mcp-core]
+    paths:
+      - '.github/workflows/orax-live-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked MCP SDK
+        working-directory: services/orax-mcp
+        run: npm ci --no-audit --no-fund
+      - name: Test hosted public MCP and shared release contract
+        working-directory: services/orax-mcp
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {Client,StreamableHTTPClientTransport} from "@modelcontextprotocol/client";
+          const orax="https://orax-mcp.zhivixa.workers.dev";
+          const updates="https://plugin-services.zhivixa.workers.dev";
+          const fetchSafe=url=>fetch(url,{signal:AbortSignal.timeout(10000),redirect:"error"});
+          const report=name=>console.log("PASS "+name);
+          const health=await fetchSafe(orax+"/health");
+          assert.equal(health.status,200);
+          const status=await health.json();
+          assert.equal(status.service,"ORAX Gateway");assert.equal(status.version,"0.1.0");assert.equal(status.privateOperations,false);
+          report("Hosted HTTPS health and public-only status");
+          assert.equal((await fetchSafe(orax+"/unknown")).status,404);
+          assert.equal((await fetchSafe(orax+"/.well-known/openai-apps-challenge")).status,404);
+          report("Unknown route and unconfigured challenge fail closed");
+          const connect=async(base,name)=>{
+            const client=new Client({name,version:"0.1.0"});
+            await client.connect(new StreamableHTTPClientTransport(new URL(base+"/mcp"),{requestInit:{signal:AbortSignal.timeout(30000),redirect:"error"}}));
+            return client;
+          };
+          const good=result=>{
+            assert.equal(result.isError??false,false);
+            assert.equal(result.content.length,1);
+            assert.equal(result.content[0].type,"text");
+            return JSON.parse(result.content[0].text);
+          };
+          const call=(c,name,args)=>c.callTool({name,arguments:args});
+          const denied=async(c,name,args)=>{
+            try {const result=await call(c,name,args);assert.equal(result.isError,true);}
+            catch(e){if(e?.name==="AssertionError")throw e;if(!Number.isInteger(e?.code))throw e;}
+          };
+          let a,b;
+          try {
+            a=await connect(orax,"orax-hosted-test");
+            b=await connect(updates,"shared-catalog-test");
+            const tools=(await a.listTools()).tools;
+            assert.deepEqual(tools.map(t=>t.name).sort(),["check_orax_updates","get_orax_capabilities","plan_orax_route"]);
+            assert.ok(tools.every(t=>t.annotations?.readOnlyHint===true));
+            report("MCP initialization, discovery and read-only tool registry");
+            const caps=good(await call(a,"get_orax_capabilities",{}));
+            assert.equal(caps.modules.length,6);assert.equal(caps.privateOperations,false);assert.equal(caps.executionAuthorized,false);
+            const modules=["all-in-one-workspace","project-management","software-development","infrastructure-it","research-analysis","documentation"];
+            assert.deepEqual([...caps.modules].sort(),modules.sort());
+            report("Six declared modules; no private operations");
+            for(const scope of ["conversation","standalone-project","registered-workspace"]){
+              for(const persistence of ["unconfigured","disabled","manual","enabled"]){
+                const p=good(await call(a,"plan_orax_route",{scope,modules:["software-development","documentation"],persistence}));
+                assert.equal(p.scope,scope);assert.equal(p.executionAuthorized,false);
+                assert.equal(p.persistence.state,persistence);
+                assert.equal(p.persistence.personalReadEligible,persistence==="enabled");
+                assert.equal(p.persistence.personalWriteEligible,persistence==="enabled");
+                assert.equal(p.persistence.executionAuthorized,false);
+                assert.equal(p.requiresExplicitCheckpointAuthorization,true);
+                assert.equal(p.projectNativeEligible,scope!=="conversation");
+                assert.equal(p.requiresWorkspacePolicy,scope==="registered-workspace");
+                if(scope==="registered-workspace")assert.equal(p.entrySkills[0],"orax-workspace");
+              }
+            }
+            report("12 scope/persistence combinations, including Workspace policy");
+            for(const module of modules){
+              const p=good(await call(a,"plan_orax_route",{scope:module==="all-in-one-workspace"?"registered-workspace":"standalone-project",modules:[module]}));
+              assert.ok(p.modules.includes(module));assert.equal(p.executionAuthorized,false);
+            }
+            report("Six module routing cases");
+            await denied(a,"plan_orax_route",{scope:"conversation",modules:["all-in-one-workspace"]});
+            await denied(a,"plan_orax_route",{scope:"conversation",modules:["invalid"]});
+            await denied(a,"plan_orax_route",{scope:"conversation",context:"synthetic-invalid-field"});
+            await denied(a,"check_orax_updates",{installed_version:"invalid"});
+            await denied(a,"check_orax_updates",{installed_version:"0.1.0",plugin_id:"other"});
+            await denied(a,"nonexistent_tool",{});
+            report("Invalid scope/module, extra context, malformed version, identity override, unknown tool rejected");
+            const sharedTools=(await b.listTools()).tools.map(t=>t.name);
+            for(const n of ["get_plugin_catalog","check_for_updates","get_release_notes"])assert.ok(sharedTools.includes(n));
+            const catalog=good(await call(b,"get_plugin_catalog",{}));
+            assert.match(catalog.catalog_commit,/^[a-f0-9]{40}$/);
+            const legacy=catalog.releases.find(x=>x.id==="ai-collaboration");assert.ok(legacy);
+            const same=good(await call(b,"check_for_updates",{plugin_id:legacy.id,installed_version:legacy.version}));
+            assert.equal(same.update_available,false);assert.equal(same.latest_version,legacy.version);
+            const newer=good(await call(b,"check_for_updates",{plugin_id:legacy.id,installed_version:"0.0.0"}));
+            assert.equal(newer.update_available,true);
+            const notes=good(await call(b,"get_release_notes",{plugin_id:legacy.id}));assert.ok(Array.isArray(notes.release_notes));
+            report("Existing shared update MCP: catalog, equal/newer comparison and notes");
+            const release=catalog.releases.find(x=>x.id==="orax");
+            const bridge=await call(a,"check_orax_updates",{installed_version:release?.version??"0.1.0"});
+            if(release){
+              const result=good(bridge);assert.equal(result.plugin_id,"orax");assert.equal(result.latest_version,release.version);assert.equal(result.update_available,false);
+              report("ORAX live positive update lookup");
+            }else{
+              assert.equal(bridge.isError,true);assert.equal(bridge.content[0].text,"UNAVAILABLE");
+              const unknown=await call(b,"check_for_updates",{plugin_id:"orax",installed_version:"0.1.0"});assert.equal(unknown.isError,true);
+              report("Unreleased ORAX update status remains unknown on both endpoints");
+              console.log("LIMIT Positive ORAX release lookup is not testable before a verified release is published.");
+            }
+          }finally{await Promise.allSettled([a?.close(),b?.close()])}
+          console.log("Hosted MCP acceptance passed (public candidate only).");
+          JS

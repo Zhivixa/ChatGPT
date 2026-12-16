@@ -23,6 +23,8 @@ When a document serves both audiences, maintain one copy in the location that ow
 
 Each plugin directory contains its own manifest and bundled skills; older packages may include `.codex-plugin` compatibility configuration. Versions above describe the source inventory, not verified public publication status. Each plugin has its own changelog.
 
+- [`plugins/orax/`](plugins/orax/) — ORAX 0.4.0 private acceptance candidate; seven skills and public MCP gateway. Not a catalog release.
+
 ## Shared services
 
 - [Zhivixa Plugin Services](services/plugin-mcp/) — the standard shared update-management core for all current and future plugins, hosted on Cloudflare Workers. Service v1.0.2 passed live catalog, version comparison and release notes tests. Optional at runtime, with public GitHub fallback.
@@ -45,3 +47,21 @@ Requires a ChatGPT account with plugin creation available. The GitHub source rel
 Never commit credentials, API keys, access tokens, or other secrets.
 
 Keep personal information, private configuration, and organization-specific content outside this source repository.
+
+## Shared MCP platform
+
+[Architecture and new-plugin integration](docs/MCP-PLATFORM.md) — reusable gateway library, existing shared update service, and independent plugin gateways in this repository.
+
+## ORAX clean-install acceptance
+
+Use [ORAX private package validation](https://github.com/Zhivixa/ChatGPT/actions/workflows/orax-private-package.yml) on `main`. Select a successful main run and download its `orax-private-candidate` artifact. Extract the inner ZIP and SHA-256 sidecar. Verify the ZIP checksum and install the ZIP through the supported private plugin creation flow. Do not upload the outer artifact wrapper or the entire repository.
+
+Preserve the old package and user-owned context before removing a test installation. Prefer uninstalling or disabling legacy plugins for isolation rather than deleting their release history. Do not delete personal storage, configuration, connectors or scheduled tasks as part of a clean plugin test. Test host skill activation and actual MCP tool discovery in a fresh chat. If access fails, record the exact missing tool or error; do not infer that reinstalling fixes it. No public release, automatic update, migration or retirement is implied by merging this source.
+
+## ORAX default collaboration preference
+
+During an explicitly approved setup or cutover, use a single Personalization / Custom Instructions block with the existing AI Collaboration delimiters. Replace the old activation preference with:
+
+> Use ORAX in Default Mode for relevant ongoing subjects across Chat, Work and other supported ChatGPT surfaces. Organize related conversations and projects, recover verified context, track decisions and continue from the latest authorized checkpoint. Prefer Chat; use Work when requested or agreed. Answer unrelated one-off questions directly.
+
+Retain the user's existing verified storage, formats, privacy rules, explicit checkpoint-save consent, fallback authorization and any unrelated instructions. Respect explicit opt-outs and actual host/tool availability. This preference does not guarantee implicit plugin invocation, grant connector permissions or authorize storage writes. Do not create a duplicate configuration block or require new storage setup merely because ORAX replaces the collaboration workflow.

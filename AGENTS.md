@@ -35,3 +35,8 @@ These rules apply to all contributors and AI assistants, every plugin, and all f
 
 - Every plugin approved for distribution must have a complete versioned ZIP under `packages/<plugin-id>/<version>/`, its SHA-256 sidecar and a `packages/index.json` entry. Include hidden manifests, skills, references and original assets, with `plugin.json` at the archive root. Never overwrite different bytes for a published version. Bump the version for source changes; preserve older published packages.
 - Prefer downloading the archive over per-file source reconstruction. When host binary retrieval is unavailable, offer browser download and ZIP attachment. Do not distribute unapproved plugins; package creation, Marketplace publication and installation are distinct.
+
+## Shared MCP Gateway Framework
+
+- Keep the reusable gateway library in `shared/mcp-gateway/` in this repository. Follow [MCP platform integration](docs/MCP-PLATFORM.md) for new plugins. Use independent gateway deployments only where operational tools require them; reuse the existing public update service, directly or through a narrowly scoped release-only bridge when host connection limits require it. No separate framework repository or npm publication is required.
+- Never expose protected operations until verified authentication, resource-level authorization and tenant isolation are implemented and tested. Public tools must not accept private context. Preserve ADR-001 and existing release approval requirements.
