@@ -2,7 +2,7 @@ name: ORAX private package validation
 on:
   push:
     branches: [feature/orax-unified-mcp-core]
-    paths: ['.github/workflows/orax-private-package.yml']
+    paths: ['.github/workflows/orax-private-package.yml', 'scripts/package-orax-private.py', 'plugins/orax/**']
   workflow_dispatch:
 permissions:
   contents: read
