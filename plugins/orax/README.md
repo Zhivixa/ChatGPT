@@ -6,6 +6,10 @@
 
 [Open the ORAX User Guide](docs/README.md) for short conversational examples in English, Spanish and Persian. Each module has its own page; All-in-One Workspace has separate user and administrator sections. The guides label current source status and planned capabilities.
 
+- **Invoke ORAX once per chat, not in every message.** In a new chat, select or mention `@ORAX` in your first message. Then continue naturally without repeating `@ORAX` on each follow-up; ORAX's collaboration workflow remains the default for relevant work in that conversation when ChatGPT keeps the plugin available. If the host does not retain plugin availability, select ORAX again.
+
+  **Example:** Start a new chat with `@ORAX Help me plan my project.` Then simply write `What should we do first?` and later `Save a checkpoint for this project.` You do not need to repeat the plugin name for each follow-up. In another new chat, select or mention ORAX again if needed.
+
 ## Architecture
 
 AI Collaboration is the common Core. Unified Context & Continuity combines conversation and project continuity into one default workflow for relevant work. External Personal Context Persistence is optional, recommended for richer durable recovery, portability and personal knowledge; it is never required for authorized project-native work. Shared services govern subject resolution, source authority, identity, privacy, consent, conflict detection, routing and verified outcomes.
