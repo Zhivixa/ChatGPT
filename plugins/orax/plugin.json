@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "ORAX",
         "shortDescription": "Modular AI collaboration",
-        "longDescription": "Recover authorized context, continue projects, and select relevant independent domain capabilities. Development candidate; operational MCP and migration are not yet available.",
+        "longDescription": "Recover authorized context, continue projects, and select relevant independent domain capabilities. Development candidate with public read-only MCP tools; private operations and migration are not yet available.",
         "developerName": "Zhivixa",
         "category": "Productivity",
         "capabilities": []
