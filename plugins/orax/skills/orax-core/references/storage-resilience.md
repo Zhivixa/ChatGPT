@@ -1,6 +1,7 @@
 # Storage resilience and deferred synchronization
 
 ## Primary authority and setup
+This guide applies only when personal persistence is Enabled and the original destination and fallback consent remain valid. Disabled, Unconfigured or Manual pauses all personal-store discovery and retries; retain existing pending records without deletion or retargeting. Re-enable only explicitly and revalidate the original target.
 The currently configured Context Storage is authoritative. Follow [configuration consistency](configuration-consistency.md); never infer authority from historical provider mentions. Pause recovery on configuration conflict, preserving the original root identity. First-run setup includes a concise conditional Temporary Storage and Automatic Recovery authorization in the same copy-ready Custom Instructions, not a separate question. The user may omit or decline it. Treat an affirmative saved-instructions confirmation as acceptance only of the clearly disclosed clause that was actually retained; do not assume it for an omitted clause or silent user. This is consent to protect already-authorized checkpoints, never blanket permission to save new context.
 
 ## Deferred verification and provisioning
