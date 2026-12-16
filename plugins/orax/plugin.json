@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "orax",
-  "version": "0.1.0",
-  "description": "Development candidate: modular AI collaboration, conversation and project continuity, and independently composable domain skills.",
+  "version": "0.4.0",
+  "description": "Private test candidate: modular AI collaboration, unified continuity and independent domain skills.",
   "author": {
     "name": "Zhivixa"
   },
@@ -14,7 +14,14 @@
         "longDescription": "Recover authorized context, continue projects, and select relevant independent domain capabilities. Development candidate with public read-only MCP tools; private operations and migration are not yet available.",
         "developerName": "Zhivixa",
         "category": "Productivity",
-        "capabilities": []
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Help me onboard a GitHub organization.",
+          "Show the status of my products and projects.",
+          "Help me create or update a support ticket."
+        ]
       }
     }
   }
