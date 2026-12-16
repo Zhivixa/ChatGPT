@@ -24,4 +24,4 @@ Select ORAX in your AI client if supported. Follow its setup guidance: continuit
 
 The examples follow a fictional small team building **LedgerFlow**, a bookkeeping app, and a separate personal garden plan. Replace names with your own authorized subjects. Modules can be combined; no sample resources are created by reading this guide. Before any sensitive change, review the proposal and give the necessary approval. Ask ORAX to verify results. If a tool is missing, it should explain the blocker or provide manual guidance, not claim success.
 
-[Documentation standard](conversational-example-standard.md) · [ORAX project overview](../README.md) · [Architecture and development status](https://github.com/Zhivixa/ChatGPT/blob/feature/orax-unified-mcp-core/plugins/orax/ARCHITECTURE.md)
+[Documentation standard](conversational-example-standard.md) · [ORAX project overview](../README.md) · [Architecture and development status](https://github.com/Zhivixa/ChatGPT/blob/main/plugins/orax/ARCHITECTURE.md)

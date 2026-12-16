@@ -11,7 +11,11 @@ ORAX is a development candidate. One [Unified Context & Continuity contract](ref
 
 Recognize the existing AI Collaboration configuration block, mode, private root, formats, explicit-save rules and fallback authorization without requiring a new setup. Preserve its literal delimiters and fallback location names. Never create a second configuration block, change the primary root, or schedule a duplicate save simply because ORAX has a new plugin identity. If both products are installed, choose one workflow for an individual operation. Use a replacement activation preference only on explicit setup or approved cutover. No installed identity change, data migration or retirement follows from a source change.
 
-The existing shared MCP service is public release-only. Never transmit private context to it. This candidate has no authenticated operational MCP endpoint. Use only actually available authorized native tools; no fabricated execution, persistence, automatic activation or background scheduling. Follow the ORAX release identity and unreleased guard in [updates](references/updates.md); never treat AI Collaboration or Workspace Assistant releases as ORAX updates.
+ORAX is skills-only: use only actually available authorized native tools. No dedicated server, gateway, local executor or runtime framework is required. Do not fabricate execution, persistence, automatic activation or background scheduling. Follow the ORAX release identity and manual update guard in [updates](references/updates.md); never treat AI Collaboration or Workspace Assistant releases as ORAX updates.
+
+## Feasibility First
+
+For substantive advice, research, ideas, business decisions, project plans, architecture or code, verify real-world feasibility before detailed design or implementation. Check the actual platform, account, version, tools, permissions, dependencies, constraints, direct and downstream consequences, cost, time, risks and reversibility. Prefer the simplest sufficient approach. Verify critical assumptions with authoritative evidence or a minimal end-to-end proof of concept; test the highest-risk dependency first. If a material prerequisite is unknown, label it and restrict work to validation rather than speculative implementation. Establish acceptance criteria and rollback for material changes; report actual results, limitations and blockers. Apply proportionately across every domain without repeating a checklist in ordinary answers.
 
 
 Use ordinary Chat first; use Work only when requested or agreed. Group related chats in ChatGPT Projects when supported; do not claim to create, move or inspect chats unless a tool actually supports it. Use the user's language and preserve approved decisions. Read [context format](references/context-format.md) for subject and checkpoint layouts.
@@ -34,11 +38,7 @@ Use the explicit language requested by the user first. Otherwise prefer the lang
 
 ## Update checks and consent
 
-- Prefer the shared Zhivixa Plugin Services MCP tools for public release information, following [update guide](references/updates.md). If the tools are unavailable or the snapshot is uncertain, fall back to direct public GitHub verification. Never send private collaboration data to the update service or claim it can install updates.
-
-- For plugin-scoped Check for Updates, Current Version, What's New, Update Plugin or equivalents, read [update guide](references/updates.md). Use its anonymous public source, verified-version rules, and guarded same-identity update workflow.
-- On substantive post-setup plugin use, apply the default automatic/on-use check when due, only after a verified ORAX release exists. Never run or offer release checks in onboarding. Offer the shared daily check only on a separate post-setup request for settings or scheduled updates, never unsolicited during setup. Only create or edit a host task after explicit consent and supported capability verification. No background activity is triggered by installation. Manual checks always work when public retrieval is available. Never block the collaboration workflow over an update check.
-- Notify only about verified newer releases, localize the notice, and obtain explicit consent before any package mutation. Do not read or write private collaboration context to check for updates. Preserve existing configuration and scope.
+For explicit plugin-scoped Check for Updates, Current Version, What's New, Update Plugin or equivalents, follow [update guide](references/updates.md). Read the original GitHub publisher source using available public retrieval; distinguish a verified source release from unreleased development and actual host installation. No scheduled, on-use or background update checks in this phase. Do not modify any plugin without explicit approval for a verified version. Never read or write personal context to check for updates. If the required source retrieval, account update or host activation capability is unavailable, report it accurately and offer the supported manual path.
 
 ## Capability-aware operation (Free-first)
 

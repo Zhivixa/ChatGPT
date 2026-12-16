@@ -3,7 +3,7 @@ from pathlib import Path
 root=Path("plugins/orax")
 out=Path("build/orax")
 out.mkdir(parents=True,exist_ok=True)
-files=[root/"plugin.json",root/"mcp.json",root/".codex-plugin/plugin.json",root/"README.md",root/"CHANGELOG.md"]
+files=[root/"plugin.json",root/".codex-plugin/plugin.json",root/"README.md",root/"CHANGELOG.md"]
 for folder in ("skills","docs"):
     files+=sorted(p for p in (root/folder).rglob("*") if p.is_file())
 assert all(p.is_file() and not p.is_symlink() for p in files)
@@ -11,16 +11,16 @@ paths={p.relative_to(root).as_posix():p for p in files}
 assert len(paths)==len(files)
 m=json.loads(paths["plugin.json"].read_text())
 legacy=json.loads(paths[".codex-plugin/plugin.json"].read_text())
-mcp=json.loads(paths["mcp.json"].read_text())
 assert m["name"]=="orax" and re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)",m["version"])
 assert m["$schema"]=="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 for k in ("name","version","description","author"):
     assert m[k]==legacy[k]
 assert legacy["interface"]==m["extensions"]["com.openai"]["interface"]
-assert legacy["skills"]=="./skills" and legacy["mcpServers"]=="./mcp.json"
+assert legacy["skills"]=="./skills" and "mcpServers" not in legacy
+assert not any((root/p).exists() for p in ("mcp.json",".mcp.json",".app.json"))
+assert not any(k in m for k in ("mcpServers","apps","requires_local_executor"))
+assert not any(k in m["extensions"]["com.openai"] for k in ("apps","requires_local_executor"))
 assert len(m["extensions"]["com.openai"]["interface"]["shortDescription"])<=30
-assert mcp["$schema"]=="https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
-assert mcp["mcpServers"]=={"orax-gateway":{"type":"streamable-http","url":"https://orax-mcp.zhivixa.workers.dev/mcp","extensions":{"com.openai":{"auth":{"type":"none"}}}}}
 expected={"orax-core","orax-workspace","orax-project-management","orax-software-development","orax-infrastructure-it","orax-research-analysis","orax-documentation"}
 actual=set()
 for name,p in paths.items():

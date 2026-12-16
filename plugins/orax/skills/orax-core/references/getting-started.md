@@ -26,7 +26,7 @@ Recognize case-insensitive English keywords and natural-language equivalents in 
 | Demonstration | Demo; Interactive demo; Show me how it works |
 | Guided setup | Getting started; Setup; Onboarding; Choose storage; Configure context storage; Setup interview |
 | Change storage | Change my AI Context storage; Move my context from Google Drive to GitHub |
-| Optional settings | AI Collaboration settings; Enable daily update checks |
+| Optional settings | AI Collaboration settings; Check for Updates |
 | Begin | Start a new subject called Weekend Trip |
 | Recover | Resume Weekend Trip from its latest checkpoint |
 | Status | Show current status and next step for Weekend Trip |
@@ -51,7 +51,7 @@ Finish: "Would you like to enable your own private context storage to unlock dur
 
 ## Guided setup — optional personal persistence
 
-The selection and confirmation model is defined in `core/setup.mjs` (pure planning, not a host UI implementation). The actual installation/first-use surface depends on host support; never claim a button or automatic launch is available without verification.
+The actual installation/first-use surface depends on host support; never claim a button or automatic launch is available without verification.
 
 Do not ask users to select a continuity mode. Default continuity works when ORAX is invoked for relevant work; preserve explicit legacy On-Demand or opt-out preferences. Setup is on explicit first-use or setup intent, not guaranteed at installation.
 
@@ -77,4 +77,4 @@ For a first-use interview, ask one question at a time; if storage is unconfigure
 
 ## Optional settings (post-setup only)
 
-Only when the user explicitly requests settings or the relevant feature, explain optional daily checks or private temporary protection and ask for appropriate authorization if not already granted in their saved unified instructions. In a real primary-storage outage, use the approved conditional fallback without another question if all verification requirements are met; ask only for an actual missing permission or unresolved privacy/identity blocker. Never ask about these during onboarding or after its completion message. For migration requests, use [storage migration](storage-migration.md).
+Only when the user explicitly requests settings or the relevant feature, explain manual update checks or private temporary protection and ask for appropriate authorization if not already granted in their saved unified instructions. In a real primary-storage outage, use the approved conditional fallback without another question if all verification requirements are met; ask only for an actual missing permission or unresolved privacy/identity blocker. Never ask about these during onboarding or after its completion message. For migration requests, use [storage migration](storage-migration.md).
