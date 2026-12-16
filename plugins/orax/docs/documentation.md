@@ -2,7 +2,7 @@
 
 [← ORAX User Guide](README.md)
 
-**Status:** Planned module. Drafts and actual repository edits are distinct; use the owning project's approved format, language and permissions.
+**Status:** Module guidance implemented in source; live activation and execution acceptance pending. Drafts and actual repository edits are distinct; use the owning project's approved format, language and permissions.
 
 | English | Español | <span lang="fa" dir="rtl">فارسی</span> |
 | :--- | :--- | ---: |
