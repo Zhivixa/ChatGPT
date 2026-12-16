@@ -127,3 +127,7 @@ Locked dependency validation [run 49875666428](https://github.com/Zhivixa/ChatGP
 | Host activation | Pending: existing conversation still exposes prior skill snapshot; new session required for actual tool/skill acceptance |
 
 [Package validation run](https://github.com/Zhivixa/ChatGPT/actions/runs/49879941304). No public catalog entry, production merge, predecessor plugin retirement or personal storage migration. Private account identifiers are intentionally excluded. Next: verify current version in a fresh host session, test the three MCP tools and six module routes, test optional setup with synthetic data and authorized native connectors, and keep explicit save consent and migration gates intact.
+
+## Clean-install acceptance gate
+
+Fresh-chat functional acceptance reported unsuccessful by the owner; exact failures are not yet available. Source promotion to main is for reproducible private clean-install testing, not a certified public release. Retain previous package backups and private storage; avoid irreversible deletion until the replacement is verified. Verify actual host skill and MCP discovery, not just source or endpoint health. The main package workflow produces the candidate ZIP and SHA-256 sidecar. Release catalog, migration and retirement remain gated.
