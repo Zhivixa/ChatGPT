@@ -20,4 +20,12 @@ Owner-approved direction: one independent ORAX product in this repository, AI Co
 
 ## Current checkpoint
 
-Foundation only. Existing AI Collaboration MCP is public release management, not a private-context service. Operational MCP must be implemented and tested; source copying does not prove parity. Existing workspace installer, release catalog and live service remain unchanged. Next: complete Core migration and regression tests, then domain adapters.
+Gate A: source foundation complete. Gate B: active AI Collaboration workflow and nine references migrated; source-level validation passed, live behavior parity remains unverified. Existing AI Collaboration MCP is public release management, not a private-context service. Operational MCP must be implemented and tested; source copying does not prove parity. Existing workspace installer, release catalog and live service remain unchanged. Next source gate: C, project continuity and registered Workspace adapter. Gate B live acceptance remains mandatory before any release or retirement.
+
+## Core migration validation — 2026-12-16
+
+- Source revision tested: `1b2c8f371402a37000685e66a90cc1b52bbc7be0`. All ten active Core files were read back; 33 relative Markdown references resolved, and ten source-level compatibility checks passed. Five reference files retain identical source blobs; four have targeted compatibility and release-identity changes.
+- The exact registry, router and test files were reconstructed locally and matched their Git blob SHA before running `node --test router.test.mjs` under Node.js 22.16.0: four tests passed, zero failures. These tests exercise pure routing, not live model behavior, storage or MCP.
+- Preserve the legacy delimiters and fallback identity; no personal configuration or data was migrated. The unreleased ORAX identity cannot check or apply another plugin's releases.
+- The `migration/` directory is a non-executable development baseline; exclude it from distributable packages. Bundle the active `skills/orax-core/` references, not both copies. Packaging, manifest validation in the actual host, independent account/device tests, setup, private connector writes, recovery and conflict handling remain pending. Use synthetic data or explicitly authorized isolated test storage, never the production context root for destructive or outage tests.
+- No merge, deployment, installation, private checkpoint, credential or storage change was performed. Retire neither predecessor until verified replacement and separately approved cutover.
