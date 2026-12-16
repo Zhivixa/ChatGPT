@@ -20,7 +20,7 @@ Owner-approved direction: one independent ORAX product in this repository, AI Co
 
 ## Current checkpoint
 
-Gate A: source foundation complete. Gates B/C: AI Collaboration and standalone project continuity guidance merged into Unified Continuity; optional personal persistence and setup adapted. Pure routing and persistence planning tested; live behavior and registered Workspace adapter parity remain unverified. Existing AI Collaboration MCP is public release management, not a private-context service. Operational MCP must be implemented and tested; source copying does not prove parity. Existing workspace installer, release catalog and live service remain unchanged. Next source gate: finish C, registered Workspace adapter and policy acceptance, then independent domain modules and authenticated MCP. Gate B live acceptance remains mandatory before any release or retirement.
+Gates A–D: source implementation and Step 10 source validation complete at the pinned revision recorded below. Unified Continuity, optional persistence/setup, organization-bound Workspace loader, six independent domain entry skills and shared engineering guidance are in source. Live behavior, organization-bound policy execution, connector writes and full functional parity remain unverified. The existing shared MCP is public release management, not a private-context service. Next: Gate E, authenticated ORAX operational MCP source implementation for Cloudflare Workers. Keep the existing Worker, release catalog, installed packages and production systems unchanged. No private-data operations or deployment until the actual authentication, authorization and client acceptance requirements are established. Gates B–D live acceptance remains mandatory before release or retirement.
 
 ## Core migration validation — 2026-12-16
 
@@ -44,3 +44,38 @@ Owner approved a single continuity capability for ongoing chats, research and pr
 Owner approved the existing benefit explanation and requested Enable External Context Storage be initially selected in new unconfigured setup, with a single Continue action confirming either radio choice. This supersedes the earlier no-preselection UX only; no implicit consent. The selected radio value is separate from the actual persistence state. Until confirmation there is no provider discovery, connection, creation, read, write or retry; confirming Enable starts provider selection and verification, not automatic persistence or checkpoint saves. Confirming Disable skips provider setup. Preserve existing confirmed preferences and the user's changed selection. In hosts without interactive controls, use explicit conversational confirmation. The pure setup planner is not a host-rendered UI; verify install/first-use and button behavior during client acceptance.
 
 Validation: Node.js v22.16.0 `node --test setup.test.mjs`: 6 passed, 0 failed. Exact local Git blob hashes matched setup.mjs, setup.test.mjs and persistence.mjs at revision `4c4cb0e2b4575b7b019454148c7f218a91e77323`. Tested initial recommendation without authorization, both confirmed routes, unconfirmed selection, existing preferences and invalid input. Actual host UI, connection and installation remain untested.
+
+## Step 10 — Complete Source Validation (2026-12-16)
+
+Validated revision: `ef1cd576f79921276a8155f299864459fe9663eb` (85 commits ahead of main; 49 ORAX files; no changes outside the ORAX directory at that revision). This is a source-validation gate, not a release certification.
+
+| Check | Result | Evidence / limitation |
+| --- | --- | --- |
+| Routing and persistence | 12/12 passed | Actual Node.js v22.16.0 test execution, including six module entries, composition, disabled storage and registered loader priority |
+| Setup confirmation | 6/6 passed | Actual Node.js v22.16.0 execution, including recommended selection vs explicit consent, both branches and invalid input |
+| Local source integrity | 6/6 matched | Git blob hashes of all six executed code/test files equal the exact GitHub blobs at the validated revision |
+| Active skills | 7/7 | Core plus six domain entry files; frontmatter names match directories, unique names |
+| Active reference files | 14/14 read | Internal path resolution for all 85 Markdown reference occurrences in active skills/references; checked internal anchors in the migrated engineering/profile references |
+| Manifest | 7/7 targeted checks | JSON parsed; schema identifier, identity, stable SemVer, author object, interface text, capabilities array and absence of premature MCP declaration. Not full host schema validation. |
+| AI Collaboration migration baseline | 10/10 matched | Original Git blob SHAs from pinned AI Collaboration 0.8.2 preserved |
+| Engineering migration | 18/18 matched | All source skill bodies and provenance blobs verified after the documented common-gate and standalone-scope transformations; no full functional parity claim |
+| Language profiles | 6/6 + index | All seven adapted reference sections matched their pinned upstream bodies and provenance |
+
+Reproduce planner tests from a checkout of the validated revision:
+
+```sh
+node --test plugins/orax/core/router.test.mjs plugins/orax/core/setup.test.mjs
+````
+
+Observed test result: 18 tests, 18 passed, 0 failed. All tests are pure planning tests, not actual repository mutations, credential verification, MCP tool calls or storage I/O. Executed file Git blob IDs:
+
+- persistence.mjs: `297e14fffc2bf635c649dec4603541aa93d3f210`
+- registry.mjs: `849b8a10dfbc3a83116723abbea7e4e3bad06cf5`
+- router.mjs: `69e0bf642d8706ce8c8e90965aa06b37ed9bbd8a`
+- router.test.mjs: `99e3e83709d54768312e8af297535b462329ec4d`
+- setup.mjs: `249fc900d1b857bc1cac2dd8fea6493043d25bdc`
+- setup.test.mjs: `8404c8b5e3b16ee25acb2af7f5a555d806368b6a`
+
+Next Gate E: inspect the existing `services/plugin-mcp` Worker and reuse its applicable transport/build conventions, without repurposing the public release endpoint for private data. Implement ORAX operational tool contracts and fail-closed authorization; start with stateless, narrowly scoped functions, no credentials in code, no arbitrary command relay or storage-provider access without verified delegation. Verify MCP discovery, input validation, authentication/authorization and tenant isolation in the intended host before deployment. Choose the actual OAuth/resource-server architecture using current host/Cloudflare requirements and verified account capabilities. No deployment or live settings change is part of Step 10.
+
+Deferred at owner's request: master page and user-guide cleanup, expansion of three-language examples using the existing Workspace guides. Do not expand or rewrite those guides during the Worker implementation unless needed to avoid inaccurate capability claims. Packaging must retain required bundled references and exclude migration-only baselines and test-only files. Full host ingestion, private storage/fallback tests, live registered Workspace permission checks and independent-client acceptance remain open. No personal checkpoint was saved.
