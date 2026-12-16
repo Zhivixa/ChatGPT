@@ -6,13 +6,17 @@ import { makeGateway, UPDATE_ENDPOINT } from "./public-tools.mjs";
 
 async function checkUpdate(args: {plugin_id:string;installed_version:string}) {
   const client = new Client({name:"orax-update-bridge",version:"0.1.0"});
+  const signal = AbortSignal.timeout(10000);
   try {
-    await client.connect(new StreamableHTTPClientTransport(new URL(UPDATE_ENDPOINT)));
+    await client.connect(new StreamableHTTPClientTransport(new URL(UPDATE_ENDPOINT), {requestInit:{signal,redirect:"error"}}));
     const result = await client.callTool({name:"check_for_updates",arguments:args});
     if (result.isError) throw Error("UPDATE_UNKNOWN");
     const content = result.content;
     if (!Array.isArray(content) || content.length!==1 || content[0].type!=="text") throw Error("UPDATE_UNKNOWN");
-    return JSON.parse(content[0].text);
+    if (typeof content[0].text !== "string" || content[0].text.length > 65536) throw Error("UPDATE_UNKNOWN");
+    const data = JSON.parse(content[0].text);
+    if (data?.plugin_id !== "orax" || data?.installed_version !== args.installed_version) throw Error("UPDATE_UNKNOWN");
+    return data;
   } finally { await client.close(); }
 }
 function createServer() {
