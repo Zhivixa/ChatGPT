@@ -1,7 +1,7 @@
 name: MCP platform validation
 on:
   push:
-    branches: [feature/orax-unified-mcp-core]
+    branches: [main, feature/orax-unified-mcp-core]
     paths:
       - 'shared/mcp-gateway/**'
       - 'services/orax-mcp/**'
