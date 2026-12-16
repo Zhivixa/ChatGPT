@@ -1,0 +1,35 @@
+# Zhivixa MCP platform
+
+![Platform layers](assets/mcp-platform.svg)
+
+Canonical source: this repository. No separate framework repository or npm publication is required.
+
+| Product | Source | Runtime |
+| --- | --- | --- |
+| Shared Gateway Framework | [shared/mcp-gateway](../shared/mcp-gateway/) | Bundled library |
+| Plugin Services | [services/plugin-mcp](../services/plugin-mcp/) | Existing public update Worker |
+| ORAX | [plugins/orax](../plugins/orax/) | Host skills and authorized connectors |
+| ORAX Gateway | [services/orax-mcp](../services/orax-mcp/) | Independent Worker candidate |
+
+## New plugin integration
+
+| Step | Action |
+| --- | --- |
+| 1 | Create an independent plugin identity under `plugins/<id>/`. Follow [release policy](../AGENTS.md). |
+| 2 | For release checks only, use the existing shared update MCP. Do not create another update service. |
+| 3 | If operational tools are needed, create `services/<id>-mcp/` and import the shared library at build time. |
+| 4 | Register explicit input/output schemas, fixed tool names, access policy and handlers. Public tools must be read-only and non-sensitive. |
+| 5 | If one MCP endpoint is required by the host, expose the plugin gateway and delegate public release checks to the shared update service. No private arguments or tokens are forwarded. |
+| 6 | Test source, transport, host compatibility and permissions; deploy independently only after approval. |
+| 7 | Register validated releases in the existing catalog; preserve explicit installation consent. |
+
+## Boundaries
+
+- The framework has no runtime, credentials or user storage.
+- The update service remains public and release-only; see [ADR-001](ADR-001-SHARED-PLUGIN-UPDATE-CORE.md).
+- ORAX currently exposes only public categorical planning and update lookup. Protected operations require verified identity, resource authorization and tenant isolation before exposure.
+- Native host connectors remain independent. A Worker does not inherit their credentials.
+
+## Status
+
+Source candidate, not deployed. ORAX gateway is the first consumer. Shared library remains local to this repository. Authentication provider, private tools, transport build, host acceptance and release packaging are separate gates.
