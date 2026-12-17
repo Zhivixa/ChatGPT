@@ -2,7 +2,7 @@
 
 [← ORAX User Guide](README.md)
 
-**Status:** Module guidance implemented in source; live activation and execution acceptance pending. These examples describe intended engineering workflows; actual execution requires the module, authorized repository access and available development/test tools. No Workspace installation is required for standalone projects.
+**Status:** Module guidance implemented in source; live activation and execution acceptance pending. These examples describe intended engineering workflows; actual execution requires the module, authorized repository access and available development/test tools. No Workspace installation or registration check is required for standalone projects, including organization-owned repositories. Only a positive subject-specific Workspace trigger selects the optional adapter.
 
 ## Understand, build and review
 

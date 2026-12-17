@@ -1,6 +1,6 @@
 ---
 name: orax-workspace
-description: Work with authorized All-in-One Workspace organizations using native GitHub identity, single-config policy protocol 3, and ORAX-owned domain guidance.
+description: Use only for explicit All-in-One Workspace requests or already verified subject-specific Workspace bindings; native GitHub identity, protocol 3 and ORAX-owned domain guidance.
 ---
 
 # ORAX All-in-One Workspace — native policy protocol 3
@@ -10,6 +10,8 @@ Use [Unified Continuity](../orax-core/references/unified-continuity.md) first, i
 Read [native Workspace policy and operation guidance](references/native-workspace.md) for role-scoped identity, module selection, native routing, and acceptance. Use the common packaged domain skills for specialized work; native installed policy and actual permissions remain authoritative. The adapter targets the reviewed single-config 0.4.0 candidate, not a claim of live deployment or stable certification.
 
 ## Resolve scope and role
+
+Enforce the [Core standalone-by-default rule](../orax-core/references/unified-continuity.md#subject-and-authority) before any Workspace discovery. If no positive Workspace trigger exists, return to ordinary independent domain routing without checking registration or configuration.
 
 For registered organization work verify the actual organization and resource identities through authorized native evidence; never infer registration or privileges from names. For standalone projects use the Core and domain guidance without a Workspace binding. Do not treat standalone as a workaround for missing registered permission or policy. For ordinary members, discover only visible authorized operational repositories, Projects, issues and documents. Do not require access to aio-workspace-config, disclose hidden metadata, or grant access to expose a file. For authorized owners, verify the exact private configuration repository ID, organization ID and effective admin access, then pin and validate its policy snapshot. Unknown optional module state or unsupported protected routes blocks that operation, not ordinary authorized native reads.
 

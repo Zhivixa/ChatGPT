@@ -1,6 +1,6 @@
 # Manual ORAX updates — skills-only
 
-Running source candidate: 0.6.0. Canonical original source: https://github.com/Zhivixa/ChatGPT; public release catalog: https://raw.githubusercontent.com/Zhivixa/ChatGPT/main/releases.json; ORAX directory: https://github.com/Zhivixa/ChatGPT/tree/main/plugins/orax. No dedicated MCP, gateway, automatic polling, notifications, scheduled tasks or runtime framework are used in this phase.
+Running source candidate: 0.6.1. Canonical original source: https://github.com/Zhivixa/ChatGPT; public release catalog: https://raw.githubusercontent.com/Zhivixa/ChatGPT/main/releases.json; ORAX directory: https://github.com/Zhivixa/ChatGPT/tree/main/plugins/orax. No dedicated MCP, gateway, automatic polling, notifications, scheduled tasks or runtime framework are used in this phase.
 
 ## Check for Updates / Current Version
 

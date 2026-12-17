@@ -10,6 +10,8 @@ ORAX is a skills-only ChatGPT plugin that helps you organize ongoing conversatio
 
 ![ORAX overview — user, ChatGPT, seven skills and private context storage](docs/assets/orax-overview.svg)
 
+All subjects and projects are standalone by default, including organization-owned repositories. All-in-One Workspace is an optional integration selected only on explicit request for the subject or an already verified, user-confirmed binding for that subject. No Workspace installation or registration check is required for ordinary collaboration.
+
 ## Recommended Requirements
 
 ORAX works without external storage. To retain context across chats and get the most from ORAX, we recommend preparing the following before installation:

@@ -4,6 +4,10 @@
 
 **Status:** Core guidance implemented in source; live host acceptance pending. Personal storage is optional. Without it, recovery depends on available host context and authorized project records.
 
+## Independent subjects by default
+
+A personal topic, research question or ordinary project can use ORAX without All-in-One Workspace, even if a company owns its repository. Only an explicit Workspace request or an already verified, user-confirmed binding for that same subject selects the optional adapter. ORAX does not search for Workspace configuration or registration by default.
+
 ## Subject Synchronization (default for existing subjects)
 
 When resuming an existing subject ORAX reads all accessible authorized recorded checkpoints, reconciles current evidence, reports completed work, decisions, gaps and next action, then waits for your explicit confirmation. In the same confirmed scope it checks for duplicate work before each material operation. Missing history or changed scope requires recovery; new subjects need no history confirmation. No automatic save or server is involved.
