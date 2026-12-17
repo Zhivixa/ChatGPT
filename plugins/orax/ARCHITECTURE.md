@@ -1,5 +1,9 @@
 # ORAX architecture and migration gates
 
+## Superseding 0.6.0 candidate
+
+One Core owns actual Subject Synchronization: full authorized recorded-history recovery, native reconciliation, traceable report, explicit confirmation and pre-action duplicate detection. All six modules delegate; no new context file, host hook or server. The Workspace adapter targets native single-config protocol 3, role-scoped discovery and owner-only policy verification; ORAX owns its domain guidance. No changes to Workspace source or live organizations. Preserve 0.5.0 release history and private identity; guarded update only after exact-version approval and verified package. The following earlier milestones are historical where superseded. Source validation is not live host behavior proof.
+
 ## Superseding decision — 2026-12-16 (0.5.0)
 
 Owner-approved: ORAX is skills-only in this phase. Remove MCP configuration and all dedicated gateway/framework dependencies from the distributable package. Preserve the seven active skills, Unified Continuity, native connectors and explicit checkpoint consent. Manual update checks read the original GitHub release catalog and pinned source, then use Plugin Creator only after user consent and verified permissions. No automatic polling, notifications or scheduling. Existing Worker deployments, shared services, and historical source/tests remain untouched and are deferred, not prerequisites. Prior Gate E and historical next steps below are superseded. Validate the minimum package and actual Android/Web/Desktop activation first; only then validate functional workflows and consider publication. No release entry, migration or retirement before approval and verified host acceptance. Feasibility First applies across all domains.

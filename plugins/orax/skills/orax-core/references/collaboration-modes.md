@@ -2,7 +2,7 @@
 
 ## Continuity preference and external persistence
 
-Continuity is default for relevant ORAX use when host selection permits. Do not require a mode choice during new setup. Honor explicit opt-outs and existing On-Demand preferences; never override host restrictions. External Personal Context Persistence is a separate setting: Enabled, Disabled, Unconfigured, or Manual. Only Enabled permits verified personal-store operations, and each save still requires explicit authorization. Manual is user-managed export/import. Disabled pauses reads, writes and fallback retries, without deleting anything or disabling authorized project-native work.
+Continuity is default for relevant ORAX use when host selection permits. Do not require a mode choice during new setup. For existing subjects perform the Core Subject Synchronization operation once per conversation/scope and obtain explicit confirmation before substantive work. This is not a new persistence setting; existing configurations need no migration. Honor explicit opt-outs and existing On-Demand preferences; never override host restrictions. External Personal Context Persistence is a separate setting: Enabled, Disabled, Unconfigured, or Manual. Only Enabled permits verified personal-store operations, and each save still requires explicit authorization. Manual is user-managed export/import. Disabled pauses reads, writes and fallback retries, without deleting anything or disabling authorized project-native work.
 
 ## Localized setup outcome
 

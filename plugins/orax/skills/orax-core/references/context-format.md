@@ -21,6 +21,10 @@ For title alignment use the canonical human-readable subject heading, not the pa
 
 Follow [configuration consistency](configuration-consistency.md). Keep operational provider/root/format and authority rules in private configuration, not subject summaries. Use configured context storage and stable logical references for next actions; preserve historical provider facts and external source links. Correct legacy routing text only with authorized guarded changes; never erase history.
 
+## Synchronization uses existing records
+
+No extra index or binary file is required. On authorized checkpoint saves, keep CONTEXT.md concise and traceable: link completed capabilities, exact implementation paths, test revisions/results, superseded decisions, failed attempts and next actions to their existing historical checkpoints or project-native records. At resume, enumerate and read the full authorized subject checkpoint history under the unified contract. A synchronization report remains in the current conversation unless separately authorized for saving.
+
 ## CONTEXT.md template
 
 ```markdown

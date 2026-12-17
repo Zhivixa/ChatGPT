@@ -43,7 +43,7 @@ Label every demonstration as simulated and use fictional data only. Do not call 
 1. **Chat 1** — user: "Help me plan a weekend trip." Fictional goal: a relaxing two-day trip.
 2. **Decision** — user chooses a lakeside visit and a fictional budget of $200. A picnic is only an idea; no bookings are made.
 3. **Checkpoint** — user: "Save where we left off." Simulated summary: decided = lake and $200 budget; done = draft packing list; still to do = choose lunch; next step = compare picnic and cafe options. Say that a real save would keep this summary in the user's private storage.
-4. **Chat 2** — user: "Let's continue planning our trip." Show the recovered summary and next action. Explicitly label this as a simulated retrieval, not a real save or new chat.
+4. **Chat 2** — user: "Let's continue planning our trip." Simulate the Core synchronization report (history coverage, completed decisions, verified state and next action), ask for confirmation before continuing; explicitly label all simulated retrieval, not a real save or new chat.
 
 Use plain language, not filenames, architecture, code or Git terminology unless asked. No real travel recommendations or transactions are needed for this fictional example.
 
