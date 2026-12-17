@@ -2,7 +2,7 @@
 
 [← ORAX User Guide](README.md)
 
-These examples are for ORAX users and administrators working with an existing All-in-One Workspace. ORAX is independently installed and is not a separate Workspace plugin. The examples describe intended workflows; verify actual module availability, authorization and tool support before execution. Native GitHub records remain authoritative. Personal Context Storage is optional and does not replace organization policy.
+These examples are for ORAX users and administrators working with an existing All-in-One Workspace. ORAX is independently installed and is not a separate Workspace plugin. The examples describe intended workflows; verify actual module availability, authorization and tool support before execution. Native GitHub records remain authoritative. Personal Context Storage is optional and does not replace organization policy. The current adapter targets native single-config policy protocol 3: only authorized owners read the protected configuration; members use assigned native repositories and Projects. Existing-subject work uses the shared Core synchronization report and confirmation. Optional operations require verified installed module state; no legacy Assistant repository is needed.
 
 ## User Guide
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — private synchronization and native Workspace candidate
+
+- One Core Subject Synchronization operation with full recorded-history recovery, reconciliation, evidence report, explicit user confirmation, invalidation and per-action duplicate detection.
+- Existing checkpoint layout, optional storage and explicit-save rules retained; no new runtime or MCP.
+- Workspace adapter uses native single-config policy protocol 3, with role-scoped discovery and owner-only configuration verification; existing legacy layout remains blocked for protocol-3 operations.
+- Natural-language ORAX updates use the verified publisher catalog and exact-version guarded private update.
+- Source/package validation and independent client behavior acceptance required; no public release or automatic installation migration.
+
 ## 0.5.0 — private skills-only acceptance candidate
 
 - Remove dedicated MCP and gateway dependencies; defer framework and Worker development.

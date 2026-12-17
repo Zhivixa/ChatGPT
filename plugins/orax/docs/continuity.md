@@ -4,6 +4,16 @@
 
 **Status:** Core guidance implemented in source; live host acceptance pending. Personal storage is optional. Without it, recovery depends on available host context and authorized project records.
 
+## Subject Synchronization (default for existing subjects)
+
+When resuming an existing subject ORAX reads all accessible authorized recorded checkpoints, reconciles current evidence, reports completed work, decisions, gaps and next action, then waits for your explicit confirmation. In the same confirmed scope it checks for duplicate work before each material operation. Missing history or changed scope requires recovery; new subjects need no history confirmation. No automatic save or server is involved.
+
+| English | Español | <span lang="fa" dir="rtl">فارسی</span> |
+| --- | --- | --- |
+| Synchronize our existing subject before continuing. | Sincroniza nuestro tema existente antes de continuar. | قبل از ادامه، موضوع قبلی را سینک کن. |
+| I confirm the synchronization report. Continue from the next verified step. | Confirmo el informe de sincronización. Continúa desde el siguiente paso verificado. | گزارش سینکرونایزیشن را تأیید می‌کنم؛ از قدم بعدی ادامه بده. |
+| ORAX, update yourself. | ORAX, actualízate. | اوراکس، خودت را آپدیت کن. |
+
 ## Start, continue and remember
 
 | English | Español | <span lang="fa" dir="rtl">فارسی</span> |

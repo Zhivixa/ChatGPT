@@ -41,10 +41,10 @@ Read each setup step carefully. Choose whether to enable external context storag
 
 Open a new chat, select ORAX and start with a subject:
 
-> @ORAX Use ORAX for this conversation. My subject is Garden Planning. If this subject already exists, recover its latest context and continue from where we left off. Otherwise, start a new subject.
+> @ORAX Use ORAX for this conversation. My subject is Garden Planning. If this subject already exists, synchronize its recorded history and current state, show me the report and wait for my confirmation. Otherwise, start a new subject.
 
 - **Invoke ORAX once per chat.** You do not need to repeat `@ORAX` in every follow-up while ChatGPT keeps the plugin available in that conversation. Continue naturally; if availability is lost, select ORAX again.
-- **Continue an existing subject or start a new one.** ORAX uses available context and authorized sources. A new subject does not automatically create storage records.
+- **Continue an existing subject or start a new one.** Existing subjects use the shared Core synchronization operation, a grounded evidence report, and one explicit confirmation before work. ORAX checks for completed work throughout collaboration. New subjects do not require historical synchronization. A new subject does not automatically create storage records.
 - **Save when you choose.** Explicitly request a checkpoint to preserve progress for a future chat.
 
 For example, continue with:
@@ -69,3 +69,5 @@ The following guides provide conversational examples in English, Spanish and Per
 | [Research & Analysis](docs/research-analysis.md) | Research, evidence and comparisons |
 | [Documentation](docs/documentation.md) | Technical and business documentation |
 
+
+To update ORAX, say `@ORAX Update` or ask it to update itself. It checks the original published release catalog, reports the exact verified newer version if available, and updates the existing private identity after confirmation when Plugin Creator is supported. A development branch is not a published release.
