@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — private standalone-by-default routing correction
+
+- Core defines one positive, subject-specific Workspace trigger; ordinary subjects and organization-owned projects are independent by default.
+- No speculative Workspace registration, configuration, policy or module discovery, membership confirmation or missing-registration blocker.
+- Preserve verified Workspace native gates, shared synchronization, explicit checkpoint consent, seven skills and skills-only packaging.
+- Add independent and registered routing acceptance scenarios; live host acceptance remains required.
+
 ## 0.6.0 — private synchronization and native Workspace candidate
 
 - One Core Subject Synchronization operation with full recorded-history recovery, reconciliation, evidence report, explicit user confirmation, invalidation and per-action duplicate detection.

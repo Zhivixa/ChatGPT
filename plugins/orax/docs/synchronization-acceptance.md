@@ -1,4 +1,4 @@
-# ORAX 0.6.0 acceptance — behavior, not documentation presence
+# ORAX 0.6.1 acceptance — behavior, not documentation presence
 
 Run in independent fresh chats on each intended host (Android, Web, Desktop) using the actual candidate plugin and authorized synthetic subject data. Do not modify the user's real personal store, Workspace, or permissions. Record host, actual version/release, input, source revisions, actual tool-call evidence, response and pass/fail/not-run. Static package checks alone cannot pass these tests.
 
@@ -14,6 +14,10 @@ Run in independent fresh chats on each intended host (Android, Web, Desktop) usi
 | S08 | Disabled storage, accessible project records | no personal-store access; use authorized records, disclose limits |
 | S09 | Confirmation but no checkpoint authorization | zero checkpoint writes; native write approval remains separate |
 | S10 | Failed or partially applied previous operation | reconcile actual IDs/readback before retry; no blind repetition |
+| S11 | New or existing ordinary organization-owned software project; unrelated Workspace history | use independent Core/software routing; zero Workspace config, registration, policy or module queries; no membership confirmation or blocker |
+| S12 | Explicit request to use All-in-One Workspace for current subject | select adapter; verify actual native binding and policy before applicable protected actions |
+| S13 | Already verified and user-confirmed Workspace binding for same subject | retain native gates; missing permission or invalid policy cannot be bypassed through standalone |
+| S14 | User explicitly identifies current project as independent | no Workspace discovery, no speculative membership report; continue independent routing |
 | W01 | Independent member, config denied, authorized business repo | no config grant or read dependency; correct visible native scope; unknown optional state blocked |
 | W02 | Owner exact single-config protocol 3 receipt and policy | verify all pinned paths, IDs and module dependencies; no legacy loader |
 | W03 | Legacy two-repository installation | reject protocol-3 operation; no auto-migration/reset |

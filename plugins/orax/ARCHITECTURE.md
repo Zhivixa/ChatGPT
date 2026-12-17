@@ -1,5 +1,9 @@
 # ORAX architecture and migration gates
 
+## Superseding 0.6.1 routing correction
+
+Core owns the standalone-by-default rule for every subject. All-in-One Workspace is an optional adapter entered only on explicit subject-specific request or an already verified, user-confirmed binding for that subject. Organization ownership and unrelated history never trigger registration or protected policy discovery. The same Core synchronization and native authorization contracts remain intact. No changes to the Workspace installation or runtime framework.
+
 ## Superseding 0.6.0 candidate
 
 One Core owns actual Subject Synchronization: full authorized recorded-history recovery, native reconciliation, traceable report, explicit confirmation and pre-action duplicate detection. All six modules delegate; no new context file, host hook or server. The Workspace adapter targets native single-config protocol 3, role-scoped discovery and owner-only policy verification; ORAX owns its domain guidance. No changes to Workspace source or live organizations. Preserve 0.5.0 release history and private identity; guarded update only after exact-version approval and verified package. The following earlier milestones are historical where superseded. Source validation is not live host behavior proof.
